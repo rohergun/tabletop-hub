@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.db
+*.sqlite
+.DS_Store
+
+backend/roadmap.md
+frontend/roadmap.md
