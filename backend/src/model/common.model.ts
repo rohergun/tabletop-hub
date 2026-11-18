@@ -1,18 +1,14 @@
-export interface BaseEntity {
-    id : number;
-    createdAt : string;
+import { CreateDateColumn, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+
+export abstract class BaseEntity {
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @CreateDateColumn({name: "created_at"})
+    createdAt: Date;
 }
 
-export interface Timestamped extends BaseEntity {
-    updatedAt : string;
+export abstract class Timestamped extends BaseEntity {
+    @UpdateDateColumn({name: "updated_at"})
+    updatedAt: Date;
 }
-
-export interface LookupEntity {
-    id : number;
-    title : string;
-    description : string | null;
-}
-
-export type CreateLookupInput = Omit<LookupEntity, 'id'>;
-
-export type UpdateLookupInput = Partial<CreateLookupInput>;
