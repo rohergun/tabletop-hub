@@ -4,6 +4,8 @@ dist/
 *.db
 *.sqlite
 .DS_Store
+.idea/
+
 
 backend/roadmap.md
 frontend/roadmap.md
