@@ -17,15 +17,9 @@ create table users (
 create unique index uq_users_usernames on users(username) where deleted_at is null;
 create unique index uq_users_email on users(email) where deleted_at is null;
 
-create table game_types (
-    id integer primary key,
-    title text not null unique,
-    type_description text
-);
-
 create table categories (
     id integer primary key,
-    name text not null unique,
+    title text not null unique,
     category_description text
 );
 
@@ -33,7 +27,6 @@ create table games (
     id integer primary key,
     title text not null,
     game_description text not null,
-    game_type_id integer references game_types(id) on delete set null,
     published_year integer not null,
     min_players integer not null check (min_players >= 1),
     max_players integer not null check (max_players >= min_players),
@@ -48,7 +41,7 @@ create table games (
 
 create table game_categories (
     game_id integer not null references games(id) on delete cascade,
-    category_id integer not null references categories(id) on delete cascade,
+    category_id integer not null references categories(id) on delete restrict,
     primary key (game_id, category_id)
 );
 
