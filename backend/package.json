@@ -5,16 +5,9 @@
   "type": "commonjs",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "nodemon",
+    "dev": "tsx watch server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
-  },
-  "nodemonConfig": {
-    "watch": [
-      "src"
-    ],
-    "ext": "ts,json",
-    "exec": "tsx src/server.ts"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
@@ -26,7 +19,6 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
-    "nodemon": "^3.1.14",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
