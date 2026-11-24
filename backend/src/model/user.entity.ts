@@ -1,17 +1,15 @@
-import { Column, DeleteDateColumn, Entity, Index } from "typeorm";
+import { Column, Entity } from "typeorm";
 import { BaseEntity } from "./common.model";
 
 export const USER_ROLES = ['user', 'curator', 'admin'] as const;
 export type UserRole = typeof USER_ROLES[number];
 
-@Index("uq_users_username", ["userName"], {unique:true, where:"deleted_at is null"})
-@Index("uq_users_email", ["email"], {unique:true, where:"deleted_at is null"})
 @Entity("users")
 export class User extends BaseEntity {
-    @Column({ type: "text", name: "username" })
+    @Column({ type: "text", name: "username", unique: true })
     userName: string;
 
-    @Column({ type: "text" })
+    @Column({ type: "text", name: "email", unique: true })
     email: string;
 
     @Column({ type: "text", name: "firstname" })
@@ -20,23 +18,17 @@ export class User extends BaseEntity {
     @Column({ type: "text", name: "lastname" })
     lastName: string;
 
-    @Column({ type: "text", name: "passwordhash" })
+    @Column({ type: "text", name: "passwordhash", select: false})
     passwordHash: string;
-
-    @Column({ type: "text", nullable: true })
-    bio: string | null;
 
     @Column({ type: "simple-enum", name: "user_role", enum: USER_ROLES, default: "user" })
     role: UserRole;
-
-    @DeleteDateColumn({ name: "deleted_at" })
-    deletedAt: Date | null;
 }
 
-export type CreateUser = Pick<User, 'userName' | 'email' | 'firstName' | 'lastName' | 'passwordHash' | 'bio'> & {
+export type CreateUserInput = Pick<User, 'userName' | 'email' | 'firstName' | 'lastName' | 'passwordHash'> & {
     role?: UserRole;
 };
 
-export type UpdateUser = Partial<
-    Pick<User, 'userName' | 'email' | 'firstName' | 'lastName' | 'bio'>
->;
+export type RegisterInput = Omit<CreateUserInput, "passwordHash" | "role"> & {password : string};
+
+export type UpdateUserInput = Partial<Pick<User, 'email' | 'firstName' | 'lastName'>>;
