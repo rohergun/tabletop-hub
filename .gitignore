@@ -7,5 +7,4 @@ dist/
 .idea/
 
 
-backend/roadmap.md
-frontend/roadmap.md
+roadmap.md
