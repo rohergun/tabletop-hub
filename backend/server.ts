@@ -1,12 +1,7 @@
-import express, {type Request, type Response} from 'express';
-import { AppDataSource } from './db/data-source';
+import app from './src/app';
+import { AppDataSource } from './src/db/data-source';
 
-const app = express();
-const PORT = 3000;
-
-app.get("/", (req : Request, res : Response) => {
-    res.json({"up":1})
-});
+const PORT = Number(process.env.PORT ?? 3000);
 
 async function main() {
     await AppDataSource.initialize();
