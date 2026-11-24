@@ -2,20 +2,15 @@ pragma foreign_keys = on;
 
 create table users (
     id integer primary key,
-    username text not null,
-    email text not null,
+    username text not null unique,
+    email text not null unique,
     firstname text not null,
     lastname text not null,
     passwordhash text not null,
-    bio text,
     user_role text not null default 'user'
         check (user_role in ('user', 'curator', 'admin')),
-    created_at text not null default current_timestamp,
-    deleted_at text
+    created_at text not null default current_timestamp
 );
-
-create unique index uq_users_usernames on users(username) where deleted_at is null;
-create unique index uq_users_email on users(email) where deleted_at is null;
 
 create table categories (
     id integer primary key,
@@ -65,8 +60,8 @@ create table game_list_items (
 
 create table reviews (
     id integer primary key,
-    user_id integer not null references users(id),
-    game_id integer not null references games(id),
+    user_id integer not null references users(id) on delete cascade,
+    game_id integer not null references games(id) on delete cascade,
     rating integer not null check (rating between 1 and 10),
     content text,
     created_at text not null default current_timestamp,
