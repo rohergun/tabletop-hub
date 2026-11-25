@@ -1,5 +1,5 @@
 import { ValidationError } from "../utils/errors";
-import type {RegisterInput, UpdateUserInput} from "../model/user.entity";
+import type {LoginInput, RegisterInput, UpdateUserInput} from "../model/user.entity";
 
 const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const USERNAME_PATTERN = /^[a-z0-9_.]+$/;
@@ -15,6 +15,17 @@ export function validateRegisterInput(data: unknown): RegisterInput{
         password: validatePassword(password)
     };
 }
+
+export function validateLoginInput(data: unknown): LoginInput {
+    const {email, password} = (data ?? {}) as Record<string, unknown>;
+
+    if (typeof password !== "string" || password.length === 0) {
+        throw new ValidationError("Password is required.");
+    }
+
+    return {email: validateEmail(email), password};
+}
+
 export function validateUpdateInput(data: unknown): UpdateUserInput {
     const {email, firstName, lastName} = (data ?? {}) as Record<string, unknown>;
     const result : UpdateUserInput = {};

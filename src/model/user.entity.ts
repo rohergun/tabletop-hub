@@ -32,3 +32,5 @@ export type CreateUserInput = Pick<User, 'userName' | 'email' | 'firstName' | 'l
 export type RegisterInput = Omit<CreateUserInput, "passwordHash" | "role"> & {password : string};
 
 export type UpdateUserInput = Partial<Pick<User, 'email' | 'firstName' | 'lastName'>>;
+
+export type LoginInput = { email: string; password: string };
