@@ -34,3 +34,15 @@ export type RegisterInput = Omit<CreateUserInput, "passwordHash" | "role"> & {pa
 export type UpdateUserInput = Partial<Pick<User, 'email' | 'firstName' | 'lastName'>>;
 
 export type LoginInput = { email: string; password: string };
+
+export function toUserResponse(user: User) {
+    return {
+        id: user.id,
+        userName: user.userName,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: user.role,
+        createdAt: user.createdAt,
+    }
+}
