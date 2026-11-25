@@ -39,7 +39,10 @@ export async function deleteUser(id: number) {
     return;
 }
 
-async function isEmailTaken(email: string) :Promise<boolean>{
+export async function isEmailTaken(email: string) :Promise<boolean>{
     return userRepo().existsBy({email});
 }
 
+export async function isUserNameTaken(userName: string):Promise<boolean> {
+    return userRepo().existsBy({userName});
+}
