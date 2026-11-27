@@ -36,7 +36,7 @@ function regenerateSession(req: Request) {
     );
 }
 
-function destroySession(req: Request) {
+export function destroySession(req: Request) {
     return new Promise<void>((resolve, reject) =>
         req.session.destroy(err => (err ? reject(err) : resolve()))
     );
