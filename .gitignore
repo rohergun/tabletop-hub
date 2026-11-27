@@ -5,6 +5,7 @@ dist/
 *.sqlite
 .DS_Store
 .idea/
+*.http
 
 
 roadmap.md
