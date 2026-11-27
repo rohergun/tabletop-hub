@@ -1,6 +1,6 @@
 import {Column, Entity, JoinColumn, ManyToOne, OneToMany, Unique} from "typeorm";
-import {Timestamped} from "./common.model";
-import {User} from "./user.entity";
+import {Timestamped} from "../db/common.model";
+import {User} from "../users/user.entity";
 import {GameListItem} from "./game-list-item.entity";
 
 @Unique("uq_game_lists_user_name", ["userId", "name"])

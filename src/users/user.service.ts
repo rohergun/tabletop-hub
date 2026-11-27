@@ -1,6 +1,6 @@
 import {AppDataSource} from "../db/data-source";
-import {User} from "../model/user.entity";
-import {validateUpdateInput} from "../validator/user.validator";
+import {User} from "./user.entity";
+import {validateUpdateInput} from "./user.validator";
 import {ConflictError, NotFoundError} from "../utils/errors";
 
 

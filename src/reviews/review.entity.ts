@@ -1,7 +1,7 @@
 import {Check, Column, Entity, JoinColumn, ManyToOne, Unique} from "typeorm";
-import {Timestamped} from "./common.model";
-import {User} from "./user.entity";
-import {Game} from "./game.entity";
+import {Timestamped} from "../db/common.model";
+import {User} from "../users/user.entity";
+import {Game} from "../games/game.entity";
 
 @Unique("uq_reviews_user_game", ["userId", "gameId"])
 @Check("chk_reviews_rating", `"rating" between 1 and 10`)

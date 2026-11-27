@@ -1,6 +1,6 @@
 import type {Express} from "express";
 import {AppDataSource} from "../db/data-source";
-import {Session} from "../model/session.entity";
+import {Session} from "../auth/session.entity";
 import session from "express-session";
 import {TypeormStore} from "connect-typeorm";
 

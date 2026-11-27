@@ -1,5 +1,5 @@
 import {CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryColumn} from "typeorm";
-import {Game} from "./game.entity";
+import {Game} from "../games/game.entity";
 import {GameList} from "./game-list.entity";
 
 @Entity("game_list_items")

@@ -1,5 +1,5 @@
 import { ValidationError } from "../utils/errors";
-import type {LoginInput, RegisterInput, UpdateUserInput} from "../model/user.entity";
+import type {LoginInput, RegisterInput, UpdateUserInput} from "./user.entity";
 
 const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const USERNAME_PATTERN = /^[a-z0-9_.]+$/;

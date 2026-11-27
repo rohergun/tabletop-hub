@@ -1,7 +1,7 @@
 import type {Request, Response} from "express";
 import {authenticateUser, registerUser} from "./auth.service";
-import {toUserResponse} from "../model/user.entity";
-import {findUserById} from "../service/user.service";
+import {toUserResponse} from "../users/user.entity";
+import {findUserById} from "../users/user.service";
 
 
 export async function register(req:Request, res:Response) {

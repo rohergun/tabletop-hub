@@ -1,9 +1,9 @@
-import {validateLoginInput, validateRegisterInput} from "../validator/user.validator";
+import {validateLoginInput, validateRegisterInput} from "../users/user.validator";
 import {AppDataSource} from "../db/data-source";
-import {User} from "../model/user.entity";
-import {isEmailTaken, isUserNameTaken} from "../service/user.service";
+import {User} from "../users/user.entity";
+import {isEmailTaken, isUserNameTaken} from "../users/user.service";
 import {ConflictError} from "../utils/errors";
-import {comparePassword, hashPassword} from "./password-service";
+import {comparePassword, hashPassword} from "./password.service";
 import {HttpError} from "../utils/http-error";
 
 const userRepo = AppDataSource.getRepository(User);

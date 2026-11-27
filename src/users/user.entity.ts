@@ -1,5 +1,5 @@
 import { Column, Entity } from "typeorm";
-import { BaseEntity } from "./common.model";
+import { BaseEntity } from "../db/common.model";
 
 export const USER_ROLES = ['user', 'curator', 'admin'] as const;
 export type UserRole = typeof USER_ROLES[number];
