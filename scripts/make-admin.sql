@@ -1,0 +1,1 @@
+update users set user_role = 'admin' where email = 'admin@admin.com';
