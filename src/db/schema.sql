@@ -40,24 +40,6 @@ create table game_categories (
     primary key (game_id, category_id)
 );
 
-create table game_lists ( 
-    id integer primary key, 
-    user_id integer not null references users(id) on delete cascade,
-    list_name text not null,
-    list_description text,
-    is_public integer not null default 1 check (is_public in (0, 1)),
-    created_at text not null default current_timestamp,
-    updated_at text not null default current_timestamp,
-    unique (user_id, list_name)
-);
-
-create table game_list_items ( 
-    list_id integer not null references game_lists(id) on delete cascade,
-    game_id integer not null references games(id) on delete cascade,
-    added_at text not null default current_timestamp,
-    primary key (list_id, game_id)
-);
-
 create table reviews (
     id integer primary key,
     user_id integer not null references users(id) on delete cascade,
@@ -68,4 +50,24 @@ create table reviews (
     updated_at text not null default current_timestamp,
     unique (user_id, game_id)
 );
+
+-- not implemented (later)
+create table game_lists ( 
+    id integer primary key, 
+    user_id integer not null references users(id) on delete cascade,
+    list_name text not null,
+    list_description text,
+    is_public integer not null default 1 check (is_public in (0, 1)),
+    created_at text not null default current_timestamp,
+    updated_at text not null default current_timestamp,
+    unique (user_id, list_name)
+);
+-- not implemented (later)
+create table game_list_items ( 
+    list_id integer not null references game_lists(id) on delete cascade,
+    game_id integer not null references games(id) on delete cascade,
+    added_at text not null default current_timestamp,
+    primary key (list_id, game_id)
+);
+
 

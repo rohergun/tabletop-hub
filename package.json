@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "tsx watch server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "init-admin": "sqlite3 database.db < scripts/make-admin.sql"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
