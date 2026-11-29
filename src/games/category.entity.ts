@@ -9,12 +9,9 @@ export class Category {
     @Column({ type: "text", name: "title", unique: true })
     title: string;
 
-    @Column({ type: "text", name: "category_description", nullable: true })
-    description: string | null;
-
     @ManyToMany("Game", (game: Game) => game.categories, { onDelete: "RESTRICT" })
     games: Game[];
 }
 
-export type CreateCategoryInput = Pick<Category, "title" | "description">;
+export type CreateCategoryInput = Pick<Category, "title">;
 export type UpdateCategoryInput = Partial<CreateCategoryInput>;

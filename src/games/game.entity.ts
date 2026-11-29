@@ -8,7 +8,7 @@ import {Review} from "../reviews/review.entity";
 @Check("chk_games_complexity", `"complexity" between 1 and 5`)
 @Entity("games")
 export class Game extends Timestamped {
-    @Column({ type: "text", name: "title" })
+    @Column({ type: "text", name: "title", unique: true})
     title: string;
 
     @Column({ type: "text", name: "game_description" })
@@ -29,8 +29,8 @@ export class Game extends Timestamped {
     @Column({ type: "integer", name: "complexity"})
     complexity: number;
 
-    @Column({ type: "text", name: "cover_url", nullable: true })
-    coverURL: string | null;
+    // @Column({ type: "text", name: "cover_url", nullable: true })
+    // coverURL: string | null;
 
     @Column({ type: "text", name: "publisher", nullable: true })
     publisher: string | null;
@@ -50,9 +50,9 @@ export class Game extends Timestamped {
     deletedAt: Date | null;
 }
 
-export type CreateGameInput = Pick<Game,
-    "title" | "description" | "publishedYear" | "minPlayers" | "maxPlayers"
-    | "minAge" | "complexity" | "coverURL" | "publisher"
-> & { categoryIds: number[] };
+// export type CreateGameInput = Pick<Game,
+//     "title" | "description" | "publishedYear" | "minPlayers" | "maxPlayers"
+//     | "minAge" | "complexity" | "coverURL" | "publisher"
+// > & { categoryIds: number[] };
 
-export type UpdateGameInput = Partial<CreateGameInput>;
+// export type UpdateGameInput = Partial<CreateGameInput>;
