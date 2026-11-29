@@ -1,7 +1,8 @@
 import {AppDataSource} from "../db/data-source";
 import {NotFoundError} from "../utils/errors";
+import {Game} from "./game.entity";
 
-const gameRepo = AppDataSource.getRepository("games");
+const gameRepo = AppDataSource.getRepository(Game);
 
 
 async function findGameById(id: number) {

@@ -4,10 +4,10 @@ import {validateUpdateInput} from "./user.validator";
 import {ConflictError, NotFoundError} from "../utils/errors";
 
 
-const userRepo = () => AppDataSource.getRepository(User);
+const userRepo = AppDataSource.getRepository(User);
 
 export async function findUserById(id : number) {
-    const user = await userRepo().findOneBy({id});
+    const user = await userRepo.findOneBy({id});
     if (!user) {
         throw new NotFoundError(`User with id ${id} not found.`);
     }
@@ -15,7 +15,7 @@ export async function findUserById(id : number) {
 }
 
 export async function findUserByUsername(userName: string) {
-    const user = await userRepo().findOneBy({userName});
+    const user = await userRepo.findOneBy({userName});
     if (!user) {
         throw new NotFoundError(`User with username ${userName} not found.`);
     }
@@ -30,19 +30,19 @@ export async function updateUserProfile(id: number, body : unknown)  {
     if (input.email && input.email !== user.email && await isEmailTaken(input.email)) {
         throw new ConflictError("Email is already in use.");
     }
-    userRepo().merge(user, input);
-    return userRepo().save(user);
+    userRepo.merge(user, input);
+    return userRepo.save(user);
 }
 
 export async function deleteUser(id: number) {
-    await userRepo().delete(id);
+    await userRepo.delete(id);
     return;
 }
 
 export async function isEmailTaken(email: string) :Promise<boolean>{
-    return userRepo().existsBy({email});
+    return userRepo.existsBy({email});
 }
 
 export async function isUserNameTaken(userName: string):Promise<boolean> {
-    return userRepo().existsBy({userName});
+    return userRepo.existsBy({userName});
 }
