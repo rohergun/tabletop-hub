@@ -11,14 +11,24 @@ export function validateGame(body: unknown) {
     return {
         title: validateTitle(data.title),
         description: validateDescription(data.description),
-        publishedYear: validatePublishedYear(data.publishedYear),
         minPlayers,
         maxPlayers,
         complexity: validateComplexity(data.complexity),
         minAge: validateMinAge(data.minAge),
         publishedYear: validatePublishedYear(data.publishedYear),
-        publisher: validatePublisher(data.publisher)
+        publisher: validatePublisher(data.publisher),
+        categoryIds: validateCategoryIds(data.categoryIds)
     };
+}
+
+function validateCategoryIds(data: unknown) {
+    if (!Array.isArray(data) || data.length === 0) {
+        throw new ValidationError("Category must be non empty array.");
+    }
+    if (!data.every((id) => typeof id === "number" && Number.isInteger(id) && id > 0)) {
+        throw new ValidationError("Each category id must be whole positive number.");
+    }
+    return Array.from(new Set(data as number[]));
 }
 
 function validateTitle(data: unknown) {
