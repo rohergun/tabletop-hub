@@ -25,6 +25,9 @@ export class Review extends Timestamped{
     @Column({type:"integer", name:"rating"})
     rating : number;
 
+    @Column({type:"boolean", name: "is_recommended", default:true})
+    isRecommended : boolean;
+
     @Column({type:"text", name:"content", nullable:true})
     content : string | null;
 }
