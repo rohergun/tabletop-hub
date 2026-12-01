@@ -30,7 +30,6 @@ export async function findCategoryById(id: number) {
 
 export async function updateCategory(id: number, request: unknown) {
     const category = await findCategoryById(id);
-    if (!category) throw new NotFoundError(`Category with ${id} not found.`);
 
     const input = validateCategory(request);
     if (await isTitleTaken(input)) {
@@ -42,10 +41,7 @@ export async function updateCategory(id: number, request: unknown) {
 }
 
 export async function deleteCategory(id: number) {
-    const category = await categoryRepo.findBy({id});
-    if (!category) {
-        throw new NotFoundError(`Category with ${id} not found.`);
-    }
+    const category = await findCategoryById(id);
     await categoryRepo.delete(id);
 }
 
