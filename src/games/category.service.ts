@@ -5,6 +5,10 @@ import {Category} from "./category.entity";
 
 const categoryRepo = AppDataSource.getRepository(Category);
 
+export async function findAllCategories() {
+    return await categoryRepo.find({order: {id: "desc"}});
+}
+
 export async function createCategory(body: unknown) {
     const input = validateCategory(body);
 
