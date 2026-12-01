@@ -46,8 +46,6 @@ export class Game extends Timestamped {
     @OneToMany("Review", (review: Review)=>review.game)
     reviews: Review[];
 
-    @DeleteDateColumn({ name: "deleted_at" })
-    deletedAt: Date | null;
 }
 
 // export type CreateGameInput = Pick<Game,
