@@ -2,8 +2,10 @@ import {validateCategory} from "./validator/category.validator";
 import {AppDataSource} from "../db/data-source";
 import {ConflictError, NotFoundError} from "../utils/errors";
 import {Category} from "./category.entity";
+import {Game} from "./game.entity";
 
 const categoryRepo = AppDataSource.getRepository(Category);
+const gameRepo = AppDataSource.getRepository(Game);
 
 export async function findAllCategories() {
     return await categoryRepo.find({order: {id: "desc"}});
@@ -41,7 +43,24 @@ export async function updateCategory(id: number, request: unknown) {
 }
 
 export async function deleteCategory(id: number) {
-    const category = await findCategoryById(id);
+    await findCategoryById(id);
+
+    const inUse = await gameRepo.exists(
+        {
+            where: {
+                categories: {id}
+            }
+        }
+    );
+    if (inUse) {
+        throw new ConflictError(`Category with ${id} still in use by games.`);
+    }
+
+    await AppDataSource.createQueryBuilder()
+        .delete().from("game_categories")
+        .where("category_id = :id", {id})
+        .execute();
+
     await categoryRepo.delete(id);
 }
 
