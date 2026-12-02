@@ -1,0 +1,36 @@
+import {Request, Response} from "express";
+import {deleteCategory, findAllCategories, findCategoryById, updateCategory} from "./category.service";
+
+export async function getAll(_req: Request, res:Response) {
+    const categories = await findAllCategories();
+
+    res.json(categories.map(category => ({
+        id: category.id,
+        title: category.title
+    })));
+}
+
+export async function get(req: Request, res: Response) {
+    const category = await findCategoryById(Number(req.params.id));
+
+    res.json({
+        id: category.id,
+        title: category.title
+    });
+}
+
+export async function update(req:Request<{id: string}>, res: Response) {
+
+    const category  = await updateCategory(Number(req.params.id), req.body);
+
+    res.json({
+        id: category.id,
+        title: category.title
+    });
+}
+
+export async function remove(req:Request, res: Response) {
+    await deleteCategory(Number((req.params.id)));
+
+    res.status(204).end();
+}
