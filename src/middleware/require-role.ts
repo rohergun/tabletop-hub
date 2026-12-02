@@ -6,10 +6,13 @@ import {findUserById} from "../users/user.service";
 
 const ROLE_RANK: Record<UserRole, number> = {user:0, curator:1, admin:2};
 
-export async function requireRole(minRole: UserRole) {
+export function requireRole(minRole: UserRole) {
 
     return async (req: Request, res: Response, next: NextFunction) => {
-        const user = await findUserById(req.session.userId!);
+        if (!req.session.userId) {
+            return next(new HttpError(401, "You must be logged in."));
+        }
+        const user = await findUserById(req.session.userId);
 
         if (ROLE_RANK[user.role] < ROLE_RANK[minRole]) {
             return next(new HttpError(403, "You do not have permission."));
