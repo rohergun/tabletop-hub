@@ -11,8 +11,8 @@ export async function findAllCategories() {
     return await categoryRepo.find({order: {id: "desc"}});
 }
 
-export async function createCategory(body: unknown) {
-    const input = validateCategory(body);
+export async function createCategory(body: {title?: unknown}) {
+    const input = validateCategory(body.title);
 
     if (await isTitleTaken(input)) {
         throw new ConflictError(`Title name ${input} is already in use.`);
@@ -30,11 +30,11 @@ export async function findCategoryById(id: number) {
     return category;
 }
 
-export async function updateCategory(id: number, request: unknown) {
+export async function updateCategory(id: number, request: {title?: unknown}) {
     const category = await findCategoryById(id);
 
-    const input = validateCategory(request);
-    if (await isTitleTaken(input)) {
+    const input = validateCategory(request.title);
+    if (input !== category.title && await isTitleTaken(input)) {
         throw new ConflictError(`Title name ${input} is already in use.`);
     }
 

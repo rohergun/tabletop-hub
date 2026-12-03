@@ -1,5 +1,17 @@
 import {Request, Response} from "express";
-import {deleteCategory, findAllCategories, findCategoryById, updateCategory} from "./service/category.service";
+import {
+    createCategory,
+    deleteCategory,
+    findAllCategories,
+    findCategoryById,
+    updateCategory
+} from "./service/category.service";
+
+export async function create(req:Request, res:Response) {
+
+    const category = await createCategory(req.body);
+    res.status(201).json(category);
+}
 
 export async function getAll(_req: Request, res:Response) {
     const categories = await findAllCategories();

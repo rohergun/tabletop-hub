@@ -1,11 +1,13 @@
 import {Router} from "express";
 import {requireRole} from "../middleware/require-role";
-import {getAll, get, update, remove} from "./category.controller";
+import {getAll, create, get, update, remove} from "./category.controller";
 
 
 export const categoryRoutes = Router();
 
 categoryRoutes.get("/", getAll);
+
+categoryRoutes.post("/", requireRole("curator"), create);
 
 categoryRoutes.get("/:id", get);
 
