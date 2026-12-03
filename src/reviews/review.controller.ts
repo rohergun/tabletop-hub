@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import {createReview, deleteReview, findReview, findReviewsByGame, updateReview} from "./reviews.service";
+import {createReview, deleteReview, findReview, findReviewsByGame, updateReview} from "./review.service";
 
 export async function getAllByGame(req: Request, res: Response) {
     const reviews = await findReviewsByGame(Number(req.params.gameId));

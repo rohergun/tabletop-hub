@@ -1,7 +1,7 @@
 import {AppDataSource} from "../db/data-source";
 import {Review} from "./review.entity";
 import {ConflictError, NotFoundError} from "../utils/errors";
-import {validateReview} from "./reviews.validator";
+import {validateReview} from "./review.validator";
 import {findGameById} from "../games/service/game.service";
 
 
