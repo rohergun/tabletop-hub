@@ -1,8 +1,8 @@
-import {validateCategory} from "./validator/category.validator";
-import {AppDataSource} from "../db/data-source";
-import {ConflictError, NotFoundError} from "../utils/errors";
-import {Category} from "./category.entity";
-import {Game} from "./game.entity";
+import {validateCategory} from "../validator/category.validator";
+import {AppDataSource} from "../../db/data-source";
+import {ConflictError, NotFoundError} from "../../utils/errors";
+import {Category} from "../model/category.entity";
+import {Game} from "../model/game.entity";
 
 const categoryRepo = AppDataSource.getRepository(Category);
 const gameRepo = AppDataSource.getRepository(Game);

@@ -1,7 +1,7 @@
 import {Check, Column, DeleteDateColumn, Entity, JoinTable, ManyToMany, OneToMany} from "typeorm";
-import { Timestamped } from "../db/common.model";
+import { Timestamped } from "../../db/common.model";
 import { Category } from "./category.entity";
-import {Review} from "../reviews/review.entity";
+import {Review} from "../../reviews/review.entity";
 
 @Check("chk_games_min_players", `"min_players" >= 1`)
 @Check("chk_games_max_players", `"max_players" >= "min_players"`)

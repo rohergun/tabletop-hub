@@ -1,8 +1,8 @@
-import {AppDataSource} from "../db/data-source";
-import {ConflictError, NotFoundError} from "../utils/errors";
-import {Game} from "./game.entity";
-import {validateGame} from "./validator/game.validator";
-import {Category} from "./category.entity";
+import {AppDataSource} from "../../db/data-source";
+import {ConflictError, NotFoundError} from "../../utils/errors";
+import {Game} from "../model/game.entity";
+import {validateGame} from "../validator/game.validator";
+import {Category} from "../model/category.entity";
 import {In} from "typeorm";
 
 const gameRepo = AppDataSource.getRepository(Game);
