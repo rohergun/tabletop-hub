@@ -7,7 +7,24 @@ import {findGameById} from "../games/service/game.service";
 
 const reviewRepo = AppDataSource.getRepository(Review);
 
-export async function getReview(id: number) {
+export async function findReviewsByGame(gameId: number) {
+    await findGameById(gameId);
+
+    return await reviewRepo.find({
+        where: {gameId},
+        relations: {user: true},
+        select: {
+            id: true,
+            rating: true,
+            isRecommended: true,
+            content: true,
+            user: {id: true, userName: true}
+        },
+        order: {id: "desc"}
+    });
+}
+
+export async function findReview(id: number) {
     const review = await reviewRepo.findOneBy({id});
     if (!review) {
         throw new NotFoundError(`Review not found.`);
@@ -47,10 +64,10 @@ export async function updateReview(userId: number, gameId: number, request: unkn
     return await reviewRepo.save(review);
 }
 
-export async function deleteReview(id: number) {
-    const review = await reviewRepo.findOneBy({id});
+export async function deleteReview(userId: number, gameId: number) {
+    const review = await reviewRepo.findOneBy({userId, gameId});
     if (!review) {
-        throw new NotFoundError("Review not found.");
+        throw new NotFoundError("You dont have review for this game.");
     }
-    await reviewRepo.delete(id);
+    await reviewRepo.delete(review.id);
 }
