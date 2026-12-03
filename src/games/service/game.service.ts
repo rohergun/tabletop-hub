@@ -8,7 +8,7 @@ import {In} from "typeorm";
 const gameRepo = AppDataSource.getRepository(Game);
 const categoryRepo = AppDataSource.getRepository(Category);
 
-async function findGameById(id: number) {
+export async function findGameById(id: number) {
     const game = await gameRepo.findOneBy({id});
     if (!game) {
         throw new NotFoundError(`Game with ${id} not found.`);
@@ -16,7 +16,7 @@ async function findGameById(id: number) {
     return game;
 }
 
-async function findAllGames() {
+export async function findAllGames() {
     return await gameRepo.find({
         order: {
             id: "desc"
@@ -51,13 +51,24 @@ export async function addGame(request: unknown) {
 }
 
 export async function updateGame(id: number, request: unknown) {
-    const game = await findGameById(id);
+    const game = await gameRepo.findOne({where: {id}, relations: {categories: true}});
+    if (!game) {
+        throw new NotFoundError(`Game with ${id} not found.`);
+    }
 
     const data = validateGame(request);
-    if (await isTitleTaken(data.title)) {
+    if (data.title !== game.title && await isTitleTaken(data.title)) {
         throw new ConflictError(`Title ${data.title} is already in use.`);
     }
-    gameRepo.merge(game, data);
+
+    const categories = await categoryRepo.findBy({id: In(data.categoryIds)});
+    if (categories.length !== data.categoryIds.length) {
+        throw new NotFoundError("One or more categories not found.");
+    }
+
+    const {categoryIds, ...fields} = data;
+    gameRepo.merge(game, fields);
+    game.categories = categories;
     return await gameRepo.save(game);
 }
 

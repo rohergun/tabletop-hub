@@ -3,14 +3,14 @@ import {requireRole} from "../middleware/require-role";
 import {getAll, create, get, update, remove} from "./category.controller";
 
 
-export const categoryRoutes = Router();
+export const categoryRouter = Router();
 
-categoryRoutes.get("/", getAll);
+categoryRouter.get("/", getAll);
 
-categoryRoutes.post("/", requireRole("curator"), create);
+categoryRouter.post("/", requireRole("curator"), create);
 
-categoryRoutes.get("/:id", get);
+categoryRouter.get("/:id", get);
 
-categoryRoutes.patch("/:id", requireRole("curator"), update);
+categoryRouter.patch("/:id", requireRole("curator"), update);
 
-categoryRoutes.delete("/:id", requireRole("curator"), remove);
+categoryRouter.delete("/:id", requireRole("curator"), remove);
