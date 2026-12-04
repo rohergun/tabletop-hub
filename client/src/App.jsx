@@ -1,7 +1,18 @@
-
+import {Routes, Route} from "react-router-dom";
+import MainComponent from "./components/MainComponent.jsx";
+import Home from "./pages/HomePage.jsx";
+import Register from "./pages/RegisterPage.jsx";
 
 function App() {
-    return <h1>Hello title</h1>;
+    return (
+        <Routes>
+            {/* Layout route: header + footer stay, children render in <Outlet/> */}
+            <Route path="/" element={<MainComponent/>}>
+                <Route index element={<Home/>}/>
+                <Route path="register" element={<Register/>}/>
+            </Route>
+        </Routes>
+    );
 }
 
 export default App;
