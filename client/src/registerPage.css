@@ -1,0 +1,100 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.registerForm {
+    width: min(600px, calc(100% - 40px));
+    margin: 30px auto;
+    padding: 30px;
+    border: 2px solid var(--site-green);
+    border-radius: 10px;
+    background: #d4bf9f;
+}
+.registerForm h1{
+    text-align: center;
+    color: #351e18;
+}
+
+.formItem {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    border: 2px solid var(--site-black);
+    border-radius: 10px;
+}
+
+input:focus {
+    outline: 2px solid var(--site-black);
+    outline-offset: 2px;
+}
+
+.invalid {
+    border: 2px solid darkred;
+}
+
+.error {
+    display: block;
+    min-height: 20px;
+    margin-top: 5px;
+    color: darkred;
+    font-size: 0.9rem;
+}
+
+.formAction {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 9px 18px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 2px solid black;
+}
+
+.formSubmitBtn {
+    background: var(--site-green);
+    color: whitesmoke;
+}
+
+.formResetBtn {
+    background: indianred;
+    color: black;
+
+}
+
+.formSubmitBtn:hover {
+    background: darkseagreen;
+}
+
+.formResetBtn:hover {
+    background: darkred;
+}
+
+.formLinks {
+    padding-top: 5px;
+    text-align: center;
+}
+
+.formLinks a {
+    text-decoration: none;
+    color: black;
+}
+
+.formLinks a:hover {
+    text-decoration: underline;
+}
