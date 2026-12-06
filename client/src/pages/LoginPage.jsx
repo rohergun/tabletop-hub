@@ -39,8 +39,12 @@ function Login() {
     }
 
     return (
+        <div className="authPage">
         <form className="registerForm" onSubmit={handleSubmit} noValidate>
-            <h1>Login</h1>
+            <div className="formHeader">
+                <span className="formIcon" aria-hidden="true">🎲</span>
+                <h1>Welcome Back</h1>
+            </div>
 
             <div className="formItem">
                 <label htmlFor="email">Email</label>
@@ -62,9 +66,9 @@ function Login() {
                 <button type="submit" className="formSubmitBtn">Login</button>
             </div>
 
-            <p className="formLinks"><Link to="/">Go back home</Link></p>
             <p className="formLinks">Don't have an account? <Link to="/register">Register</Link></p>
         </form>
+        </div>
     );
 }
 

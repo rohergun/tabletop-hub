@@ -48,11 +48,14 @@ function Register() {
     }
 
     return (
-       <>
+       <div className="authPage">
            <form className="registerForm" onSubmit={handleSubmit} noValidate>
-               <h1>Create Account</h1>
+               <div className="formHeader">
+                   <span className="formIcon" aria-hidden="true">🎲</span>
+                   <h1>Create Account</h1>
+               </div>
                <div className="formItem">
-                   <label htmlFor="userName">UserName</label>
+                   <label htmlFor="userName">Username</label>
                    <input id="userName" name="userName" value={form.userName} onChange={handleChange}
                           aria-describedby="userNameError"/>
                    <span id="userNameError" className="error" aria-live="polite">{fieldErrors.userName}</span>
@@ -72,6 +75,7 @@ function Register() {
                    <span id="passwordError" className="error" aria-live="polite">{fieldErrors.password}</span>
                </div>
 
+               <div className="formRow">
                <div className="formItem">
                    <label htmlFor="firstName">First Name</label>
                    <input id="firstName" name="firstName" value={form.firstName} onChange={handleChange}
@@ -85,6 +89,7 @@ function Register() {
                           aria-describedby="lastNameError"/>
                    <span id="lastNameError" className="error" aria-live="polite">{fieldErrors.lastName}</span>
                </div>
+               </div>
 
                {error && <p className="error">{error}</p>}
 
@@ -93,10 +98,9 @@ function Register() {
                    <button type="button" className="formResetBtn" onClick={handleReset}>Reset</button>
                </div>
 
-               <p className="formLinks"><Link to="/">Go back home</Link> </p>
                <p className="formLinks">Already have an account? <Link to="/login">Login</Link></p>
            </form>
-       </>
+       </div>
     )
 }
 
