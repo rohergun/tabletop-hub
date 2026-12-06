@@ -1,6 +1,7 @@
-import {useState} from "react";
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import "../registerPage.css";
+import {validateRegister} from "../validation/authValidation.js";
+import {useForm} from "../hooks/useForm.js";
 
 const initialForm = {
     userName: "",
@@ -11,36 +12,39 @@ const initialForm = {
 };
 
 function Register() {
-    const [form, setForm] = useState(initialForm);
-    const [error, setError] = useState("");
-    const [fieldErrors, setFieldErrors] = useState({});
-
-    function handleChange(e) {
-        setForm({...form, [e.target.name]: e.target.value });
-    }
-
-    function handleReset() {
-        setForm(initialForm);
-        setError("");
-        setFieldErrors({});
-    }
+    const {form, error, setError, fieldErrors, setFieldErrors, handleChange, handleReset} =
+        useForm(initialForm);
+    const navigate = useNavigate();
 
     async function handleSubmit(e) {
         e.preventDefault();
         setError("");
 
-        const res = await fetch("", {
-            method: "POST",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(form)
-        });
+        const errors = validateRegister(form);
+        setFieldErrors(errors);
 
-        if (!res.ok) {
-            const data = await res.json();
-            setError(data.message || "Registration failed");
+        if (Object.keys(errors).length > 0) {
             return;
+       }
+
+        try {
+            const res = await fetch("", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(form),
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => {
+                   setError(data.message || "Registration Failed");
+                });
+            }
+            navigate("/login");
         }
-        // success navigate to login page
+        catch {
+            setError("Could not reach the server. Try again.");
+        }
+
     }
 
     return (
@@ -64,7 +68,7 @@ function Register() {
                <div className="formItem">
                    <label htmlFor="password">Password</label>
                    <input id="password" name="password" type="password" value={form.password} onChange={handleChange}
-                          autoComplete="new-password" aria-describedby="passwordError"/>
+                          autoComplete="new-password" minLength="8" maxLength="40" aria-describedby="passwordError"/>
                    <span id="passwordError" className="error" aria-live="polite">{fieldErrors.password}</span>
                </div>
 
@@ -90,7 +94,7 @@ function Register() {
                </div>
 
                <p className="formLinks"><Link to="/">Go back home</Link> </p>
-               <p className="formLinks">Already have an account? <Link to="/">Login</Link></p>
+               <p className="formLinks">Already have an account? <Link to="/login">Login</Link></p>
            </form>
        </>
     )

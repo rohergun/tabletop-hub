@@ -1,0 +1,71 @@
+import {Link, useNavigate} from "react-router-dom";
+import "../registerPage.css";
+import {validateLogin} from "../validation/authValidation.js";
+import {useForm} from "../hooks/useForm.js";
+
+function Login() {
+    const {form, setForm, error, setError, fieldErrors, setFieldErrors, handleChange} =
+        useForm({email: "", password: ""});
+    const navigate = useNavigate();
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+        setError("");
+        const errors = validateLogin(form);
+        setFieldErrors(errors);
+
+        if (Object.keys(errors).length > 0) {
+            return;
+        }
+
+        try {
+            const res = await fetch("/v1/api/auth/login", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(form)
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                setError(data.message || "Login Failed.");
+                setForm({...form, password: ""});
+                return;
+            }
+            navigate("/");
+        }
+        catch {
+            setError("Could not reach the server. Try again.");
+        }
+    }
+
+    return (
+        <form className="registerForm" onSubmit={handleSubmit} noValidate>
+            <h1>Login</h1>
+
+            <div className="formItem">
+                <label htmlFor="email">Email</label>
+                <input id="email" name="email" type="email" autoComplete="email"
+                       value={form.email} onChange={handleChange} aria-describedby="emailError"/>
+                <span id="emailError" className="error" aria-live="polite">{fieldErrors.email}</span>
+            </div>
+
+            <div className="formItem">
+                <label htmlFor="password">Password</label>
+                <input id="password" name="password" type="password" autoComplete="current-password"
+                       value={form.password} onChange={handleChange} aria-describedby="passwordError"/>
+                <span id="passwordError" className="error" aria-live="polite">{fieldErrors.password}</span>
+            </div>
+
+            {error && <p className="error">{error}</p>}
+
+            <div className="formAction">
+                <button type="submit" className="formSubmitBtn">Login</button>
+            </div>
+
+            <p className="formLinks"><Link to="/">Go back home</Link></p>
+            <p className="formLinks">Don't have an account? <Link to="/register">Register</Link></p>
+        </form>
+    );
+}
+
+export default Login;

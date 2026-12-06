@@ -2,6 +2,7 @@ import {Routes, Route} from "react-router-dom";
 import MainComponent from "./components/MainComponent.jsx";
 import Home from "./pages/HomePage.jsx";
 import Register from "./pages/RegisterPage.jsx";
+import Login from "./pages/LoginPage.jsx";
 
 function App() {
     return (
@@ -9,6 +10,7 @@ function App() {
             {/* Layout route: header + footer stay, children render in <Outlet/> */}
             <Route path="/" element={<MainComponent/>}>
                 <Route index element={<Home/>}/>
+                <Route path="login" element={<Login/>}/>
                 <Route path="register" element={<Register/>}/>
             </Route>
         </Routes>
