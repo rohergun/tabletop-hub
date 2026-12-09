@@ -1,7 +1,7 @@
+import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
-import "../registerPage.css";
+import "../styles/authPage.css";
 import {validateRegister} from "../validation/authValidation.js";
-import {useForm} from "../hooks/useForm.js";
 
 const initialForm = {
     userName: "",
@@ -12,9 +12,20 @@ const initialForm = {
 };
 
 function Register() {
-    const {form, error, setError, fieldErrors, setFieldErrors, handleChange, handleReset} =
-        useForm(initialForm);
+    const [form, setForm] = useState(initialForm);
+    const [error, setError] = useState("");
+    const [fieldErrors, setFieldErrors] = useState({});
     const navigate = useNavigate();
+
+    function handleChange(e) {
+        setForm({...form, [e.target.name]: e.target.value})
+    }
+
+    function handleReset() {
+        setForm(initialForm);
+        setError("");
+        setFieldErrors({});
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -35,9 +46,9 @@ function Register() {
             });
 
             if (!res.ok) {
-                const data = await res.json().catch(() => {
-                   setError(data.message || "Registration Failed");
-                });
+                const data = await res.json().catch(() => {});
+                setError(data.message || "Registration Failed");
+                return;
             }
             navigate("/login");
         }
@@ -51,7 +62,6 @@ function Register() {
        <div className="authPage">
            <form className="registerForm" onSubmit={handleSubmit} noValidate>
                <div className="formHeader">
-                   <span className="formIcon" aria-hidden="true">🎲</span>
                    <h1>Create Account</h1>
                </div>
                <div className="formItem">

@@ -5,8 +5,9 @@
 
 .authPage {
     min-height: calc(100vh - 56px);
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding-bottom: 5rem;
     background: var(--color-bg);
 }
@@ -41,14 +42,19 @@
 }
 
 .formRow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 12px;
+}
+
+.formRow .formItem {
+    flex: 1;
+    min-width: 0;
 }
 
 @media (max-width: 480px) {
     .formRow {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        gap: 0;
     }
 }
 

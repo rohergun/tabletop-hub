@@ -1,12 +1,17 @@
+import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
-import "../registerPage.css";
+import "../styles/authPage.css";
 import {validateLogin} from "../validation/authValidation.js";
-import {useForm} from "../hooks/useForm.js";
 
 function Login() {
-    const {form, setForm, error, setError, fieldErrors, setFieldErrors, handleChange} =
-        useForm({email: "", password: ""});
+    const [form, setForm] = useState({email: "", password: ""});
+    const [error, setError] = useState("");
+    const [fieldErrors, setFieldErrors] = useState({});
     const navigate = useNavigate();
+
+    function handleChange(e) {
+        setForm({...form, [e.target.name]: e.target.value});
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -42,7 +47,6 @@ function Login() {
         <div className="authPage">
         <form className="registerForm" onSubmit={handleSubmit} noValidate>
             <div className="formHeader">
-                <span className="formIcon" aria-hidden="true">🎲</span>
                 <h1>Welcome Back</h1>
             </div>
 
