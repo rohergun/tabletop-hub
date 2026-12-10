@@ -1,0 +1,134 @@
+.gamePage {
+    max-width: 900px;
+    margin: 0 auto;
+    background: whitesmoke;
+    padding: 2rem;
+}
+
+.gameHeader {
+    display: flex;
+    gap: 2rem;
+    background: white;
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.gameCover {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--site-green);
+    border-radius: 12px;
+    font-family: fantasy;
+    font-size: 1.5rem;
+    color: #582F0E;
+}
+
+.gameInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.gameInfo h1 {
+    margin: 0;
+    font-family: fantasy;
+    font-size: 2.2rem;
+    color: #582F0E;
+}
+
+.gameMeta {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.gameCardTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-border);
+}
+
+.rating {
+    align-self: flex-start;
+    margin: 0.25rem 0 0;
+    padding: 0.35rem 0.75rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.gameDescription,
+.reviews {
+    margin-top: 2rem;
+}
+
+.gameDescription h2,
+.reviews h2 {
+    color: #BC6C25;
+    font-family: fantasy;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 0.4rem;
+}
+
+.gameDescription p {
+    line-height: 1.6;
+}
+
+.reviews ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.reviewCard {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--site-green);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+
+.reviewCard strong {
+    color: var(--color-primary-dark);
+}
+
+.reviewCard p {
+    margin: 0.5rem 0 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .gameHeader {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .gameCardTags {
+        justify-content: center;
+    }
+
+    .rating {
+        align-self: center;
+    }
+}
