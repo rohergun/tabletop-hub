@@ -2,6 +2,7 @@
     display: flex;
     gap: 2rem;
     background: whitesmoke;
+    padding-bottom: 5rem;
 }
 
 .sideBar {
@@ -127,7 +128,16 @@
 
 .tag {
     font-size: 0.7rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
+    padding: 0.15rem 1rem;
     background: var(--color-border);
+}
+
+.pagination {
+    display: flex;
+    justify-content: left;
+    gap: 1rem;
+    margin-top: 2rem;
+    font-family: fantasy;
+    font-size: small;
+    font-weight: lighter;
 }

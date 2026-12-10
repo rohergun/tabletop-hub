@@ -1,23 +1,33 @@
-import {Link} from "react-router-dom";
+import {Link, useSearchParams} from "react-router-dom";
 import "../styles/browsePage.css"
 import {useEffect, useState} from "react";
 
 function BrowsePage() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const page = Number(searchParams.get("page")) || 1;
     const [games, setGames] = useState([]);
+    // const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
 
     useEffect(() => {
         async function loadGames() {
             try {
-                const res = await fetch("/v1/api/games");
-                if (!res.ok) return;
-                setGames(await res.json());
+                const res = await fetch(`/v1/api/games?page=${page}&limit=6`);
+
+                if (!res.ok) {
+                    return;
+                }
+
+                const body = await res.json();
+                setGames(body.data);
+                setTotalPages(body.totalPages);
             }
             catch (err) {
                 console.log(err);
             }
         }
         loadGames();
-    }, []);
+    }, [page]);
 
     return (
         <div className="browsePage">
@@ -53,6 +63,16 @@ function BrowsePage() {
                             </div>
                         </Link>
                     ))}
+                </div>
+
+                <div className="pagination">
+                    <button onClick={() => setSearchParams({page: page - 1})} disabled={page === 1}>
+                        Previous
+                    </button>
+                    <span>Page {page} of {totalPages}</span>
+                    <button onClick={()=> setSearchParams({page: page + 1})} disabled={page >= totalPages}>
+                        Next
+                    </button>
                 </div>
             </section>
 
