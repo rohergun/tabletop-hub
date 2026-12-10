@@ -4,7 +4,7 @@ import { configureSession } from './config/session.config';
 import { authRouter } from './auth/auth.routes';
 import {userRouter} from "./users/user.routes";
 import {categoryRouter} from "./games/category.routes";
-import {gameRouter} from "./games/games.routes";
+import {gameRouter} from "./games/game.routes";
 import {reviewRouter} from "./reviews/review.routes";
 
 const app = express();

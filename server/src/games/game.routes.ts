@@ -1,6 +1,5 @@
-import {create, get, getAll, remove, update} from "./games.controller"
+import {create, get, getAll, remove, update} from "./game.controller"
 import {requireRole} from "../middleware/require-role";
-import {requireAuth} from "../middleware/require-auth";
 import {Router} from "express";
 
 export const gameRouter = Router();
