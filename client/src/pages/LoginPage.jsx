@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import "../styles/authPage.css";
+import AuthBackground from "../components/AuthBackground.jsx";
 import {validateLogin} from "../validation/authValidation.js";
 
 function Login() {
@@ -45,6 +46,7 @@ function Login() {
 
     return (
         <div className="authPage">
+            <AuthBackground/>
         <form className="registerForm" onSubmit={handleSubmit} noValidate>
             <div className="formHeader">
                 <h1>Welcome Back</h1>

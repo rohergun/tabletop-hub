@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -8,17 +7,47 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-bottom: 5rem;
+    padding: 2rem 0 5rem;
     background: var(--color-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.authBackground {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px;
+    background: var(--site-black);
+}
+
+.authBackground img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 0;
+}
+
+
+.authBackground::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.35);
 }
 
 .registerForm {
+    position: relative;
+    z-index: 1;
     width: min(440px, calc(100% - 40px));
     padding: 20px 36px;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(43, 42, 38, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .formHeader {
@@ -84,7 +113,7 @@ input {
 input:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgb(227 116 9 / 0.2);
+    box-shadow: 0 0 0 3px rgb(140 198 63 / 0.35);
 }
 
 .invalid {
@@ -116,11 +145,10 @@ button {
 .formSubmitBtn {
     width: 100%;
     padding: 12px;
-    border: none;
+    border: 1px solid var(--color-primary-dark);
     border-radius: 8px;
     background: var(--color-primary);
     color: var(--color-text-on-primary);
-    transition: background 0.15s;
 }
 
 .formSubmitBtn:hover {
