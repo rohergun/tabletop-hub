@@ -16,12 +16,21 @@ export async function findGameById(id: number) {
     return game;
 }
 
-export async function findAllGames() {
-    return await gameRepo.find({
-        order: {
-            id: "desc"
-        }
+export async function findAllGames(page: number, limit: number) {
+    const [games, total] = await gameRepo.findAndCount({
+        relations: {categories: true},
+        order: {id: "desc"},
+        skip: (page - 1) * limit,
+        take: limit,
     });
+
+    return {
+        data: games,
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+    };
 }
 
 export async function addGame(request: unknown) {

@@ -1,14 +1,17 @@
 import {Request, Response} from "express";
 import {addGame, updateGame, deleteGame, findGameById, findAllGames} from "./service/game.service";
+import {validatePagination} from "./validator/pagination.validator";
 
 export async function create(req: Request, res:Response) {
     const game = await addGame(req.body);
     res.status(201).json(game);
 }
 
-export async function getAll(_req: Request, res:Response) {
-    const games = await findAllGames();
-    res.json(games);
+export async function getAll(req: Request, res:Response) {
+    const {page, limit} = validatePagination(req.query);
+    const result = await findAllGames(page, limit);
+
+    res.json(result);
 }
 
 export async function get(req: Request, res:Response) {
