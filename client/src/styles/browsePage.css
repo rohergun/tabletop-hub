@@ -1,0 +1,133 @@
+.browsePage {
+    display: flex;
+    gap: 2rem;
+    background: whitesmoke;
+}
+
+.sideBar {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--site-green);
+    border-bottom-right-radius: 12px;
+    padding: 1rem;
+}
+
+.sideBar h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    color: #BC6C25;
+    font-family: fantasy;
+}
+
+.categoryList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.8rem;
+}
+
+.categoryList a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    color: var(--body-text-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.categoryList a:hover {
+    background: var(--color-border);
+}
+
+.seeAll {
+    margin-top: auto;
+    font-size: 0.8rem;
+    text-decoration: none;
+    font-weight: bold;
+    color: saddlebrown;
+
+}
+
+.seeAll:hover {
+    text-decoration: underline;
+    color: lightseagreen;
+}
+
+.gameArea {
+    flex: 1;
+}
+
+.gameArea h2 {
+    text-align: left;
+    padding-left: 5rem;
+    color: #BC6C25;
+}
+
+.gameGrid {
+    display: grid;
+    gap: 1.2rem;
+    padding: 0 2rem 2rem 5rem;
+}
+
+.gameCard {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    width: 600px;
+    color: var(--body-text-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.gameCard:hover {
+    box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+    border-color: saddlebrown;
+}
+
+.gameCardCover {
+    padding-left: 1rem;
+    padding-top: 1rem;
+    display: grid;
+    justify-content: left;
+    font-size: 1.5rem;
+    color: #582F0E;
+    font-family: fantasy;
+}
+
+.gameCard:hover .gameCardCover {
+    filter: brightness(1.08);
+}
+
+.gameCardBody {
+    padding: 0.75rem 1rem 1rem;
+}
+
+.gameCardBody h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+}
+
+.gameCardMeta {
+    margin: 0.15rem 0;
+    font-size: 0.8rem;
+    opacity: 0.8;
+    color: black;
+}
+
+.gameCardTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+}
+
+.tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-border);
+}

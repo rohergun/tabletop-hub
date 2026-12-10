@@ -6,9 +6,8 @@ function Header() {
             <NavLink to="/" className="logo">TableTopHub</NavLink>
             <nav className={"header-nav"}>
                 <Link to="/">Home</Link>
-                <Link to=" ">Browse</Link>
+                <Link to="/browse">Browse</Link>
                 <Link to="/login">Login</Link>
-                {/*<Link to="/register">Register</Link>*/}
             </nav>
         </header>
     );
