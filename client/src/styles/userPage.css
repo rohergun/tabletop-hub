@@ -1,0 +1,51 @@
+. {
+    box-sizing: border-box;
+}
+
+.profile {
+    display: flex;
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.profileHeader {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-left: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+.avatar {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-primary);
+}
+
+.profileHeader h1 {
+    padding-top: 1rem;
+    margin: 0;
+    font-family: "Roboto Thin", serif;
+    color: sienna;
+}
+
+.profileMeta {
+    padding-top: 0.5rem;
+    padding-left: 2rem;
+    padding-bottom: 0.5rem;
+}
+
+.recentReviews h3 {
+    font-family: "Roboto Thin", serif;
+    color: sienna;
+}
+
+.recentReviews {
+    padding-top: 1rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
+}
+

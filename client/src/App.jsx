@@ -6,6 +6,7 @@ import Login from "./pages/LoginPage.jsx";
 import BrowsePage from "./pages/BrowsePage.jsx";
 import GamePage from "./pages/GamePage.jsx";
 import DashBoard from "./pages/DashBoard.jsx";
+import UserPage from "./pages/UserPage.jsx";
 
 function App() {
     return (
@@ -17,7 +18,7 @@ function App() {
                 <Route path="browse" element={<BrowsePage/>}/>
                 <Route path="games/:id" element={<GamePage/>}/>
                 <Route path="dashboard" element={<DashBoard/>}/>
-
+                <Route path="/profile" element={<UserPage/>}/>
             </Route>
         </Routes>
     );

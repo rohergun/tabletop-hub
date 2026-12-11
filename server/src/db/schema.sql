@@ -27,7 +27,7 @@ create table games (
     max_players integer not null check (max_players >= min_players),
     min_age integer,
     complexity integer check (complexity between 1 and 5),
-    cover_url text,
+--     cover_url text,
     publisher text,
     created_at text not null default current_timestamp,
     updated_at text not null default current_timestamp,
