@@ -5,17 +5,18 @@ import Register from "./pages/RegisterPage.jsx";
 import Login from "./pages/LoginPage.jsx";
 import BrowsePage from "./pages/BrowsePage.jsx";
 import GamePage from "./pages/GamePage.jsx";
+import DashBoard from "./pages/DashBoard.jsx";
 
 function App() {
     return (
         <Routes>
-            {/* Layout route: header + footer stay, children render in <Outlet/> */}
             <Route path="/" element={<MainComponent/>}>
                 <Route index element={<Home/>}/>
                 <Route path="login" element={<Login/>}/>
                 <Route path="register" element={<Register/>}/>
                 <Route path="browse" element={<BrowsePage/>}/>
                 <Route path="games/:id" element={<GamePage/>}/>
+                <Route path="dashboard" element={<DashBoard/>}/>
 
             </Route>
         </Routes>

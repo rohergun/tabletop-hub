@@ -1,0 +1,58 @@
+
+.dashboardPage {
+    /*background-color: #e8e7e7;*/
+    font-size: 0.7rem;
+}
+
+.dashboardPage h2 {
+    text-align: center;
+    padding-top: 1rem;
+    color: var(--color-text-muted);
+}
+
+.dataTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dataTable th, td {
+    padding: 10px 12px;
+    border: 1px solid black;
+    text-align: left;
+}
+
+.dataTable td:hover {
+    background-color: lightyellow;
+}
+
+.btnUpdate {
+    background-color: var(--color-accent);
+}
+
+.btnDelete {
+    background-color: indianred;
+}
+
+.btnUpdate:hover {
+    background-color: var(--site-beige);
+}
+
+.btnDelete:hover {
+    background-color: red;
+}
+
+.addBtn {
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+    padding-left: 1rem;
+}
+
+.addBtn button {
+    background-color: var(--site-green);
+    color: var(--site-beige);
+}
+
+.addBtn button:hover {
+    background-color: var(--site-beige);
+    color: black;
+}
