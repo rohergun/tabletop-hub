@@ -3,7 +3,7 @@ import avatar from "../assets/images/avatar-img.jpg"
 
 function UserPage() {
     return (
-        <div className="Profile">
+        <div className="profile">
             <header className="profileHeader">
                 <img src={avatar} alt="user avatar" className="avatar"></img>
                 <h1>Username</h1>

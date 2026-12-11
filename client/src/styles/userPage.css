@@ -1,9 +1,8 @@
-. {
+* {
     box-sizing: border-box;
 }
 
 .profile {
-    display: flex;
     max-width: 50rem;
     margin: 0 auto;
     padding: 2rem 1rem;
