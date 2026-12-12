@@ -3,12 +3,14 @@ import {Link, useNavigate} from "react-router-dom";
 import "../styles/authPage.css";
 import AuthBackground from "../components/AuthBackground.jsx";
 import {validateLogin} from "../validation/authValidation.js";
+import {useAuth} from "../context/AuthContext.jsx";
 
 function Login() {
     const [form, setForm] = useState({email: "", password: ""});
     const [error, setError] = useState("");
     const [fieldErrors, setFieldErrors] = useState({});
     const navigate = useNavigate();
+    const {setUser} = useAuth();
 
     function handleChange(e) {
         setForm({...form, [e.target.name]: e.target.value});
@@ -37,6 +39,8 @@ function Login() {
                 setForm({...form, password: ""});
                 return;
             }
+            const user = await res.json();
+            setUser(user);
             navigate("/");
         }
         catch {
