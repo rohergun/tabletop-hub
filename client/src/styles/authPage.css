@@ -9,39 +9,9 @@
     align-items: center;
     padding: 2rem 0 5rem;
     background: var(--color-bg);
-    position: relative;
-    overflow: hidden;
-}
-
-.authBackground {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 2px;
-    background: var(--site-black);
-}
-
-.authBackground img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    min-height: 0;
-}
-
-
-.authBackground::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.35);
 }
 
 .registerForm {
-    position: relative;
-    z-index: 1;
     width: min(440px, calc(100% - 40px));
     padding: 20px 36px;
     background: var(--color-surface);

@@ -1,7 +1,6 @@
 import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import "../styles/authPage.css";
-import AuthBackground from "../components/AuthBackground.jsx";
 import {validateRegister} from "../validation/authValidation.js";
 
 const initialForm = {
@@ -61,7 +60,6 @@ function Register() {
 
     return (
        <div className="authPage">
-           <AuthBackground/>
            <form className="registerForm" onSubmit={handleSubmit} noValidate>
                <div className="formHeader">
                    <h1>Create Account</h1>
