@@ -56,3 +56,9 @@
     background-color: var(--site-beige);
     color: black;
 }
+
+.dataTable .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

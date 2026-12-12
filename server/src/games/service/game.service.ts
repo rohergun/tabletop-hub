@@ -19,7 +19,7 @@ export async function findGameById(id: number) {
 export async function findAllGames(page: number, limit: number) {
     const [games, total] = await gameRepo.findAndCount({
         relations: {categories: true},
-        order: {id: "desc"},
+        order: {id: "asc"},
         skip: (page - 1) * limit,
         take: limit,
     });

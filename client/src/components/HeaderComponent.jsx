@@ -1,5 +1,5 @@
 import {Link, NavLink, useNavigate} from "react-router-dom";
-import {useAuth} from "../context/AuthContext.jsx";
+import {useAuth, hasRole} from "../context/AuthContext.jsx";
 
 function Header() {
     const {user, loading, logoutClient} = useAuth();
@@ -19,6 +19,7 @@ function Header() {
                 {!loading && (
                     user ?
                         <>
+                            {hasRole(user, "curator") && <Link to="/dashboard">Dashboard</Link>}
                             <Link to="/profile">{user.userName}</Link>
                             <button type="button" className="logoutBtn" onClick={handleLogout}>Logout</button>
                         </>
