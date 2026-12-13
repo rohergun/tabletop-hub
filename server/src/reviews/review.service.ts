@@ -24,6 +24,14 @@ export async function findReviewsByGame(gameId: number) {
     });
 }
 
+export async function findUserReviews(userId: number, gameId: number) {
+    const review = await reviewRepo.findOneBy({userId, gameId});
+    if (!review) {
+        throw new NotFoundError("You haven't make a review to this game.");
+    }
+    return review;
+}
+
 export async function findReview(id: number) {
     const review = await reviewRepo.findOneBy({id});
     if (!review) {
