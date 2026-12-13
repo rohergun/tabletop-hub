@@ -20,18 +20,12 @@ function UserPage() {
                 <h1>{user.userName}</h1>
             </header>
             <hr/>
+
             <div className="profileMeta">
                 <p>Name&Surname: {user.firstName} | {user.lastName} </p>
                 <p>Member since: {new Date(user.createdAt).toLocaleDateString()} </p>
-                <p>Games reviewed: number of reviews</p>
             </div>
-            <hr/>
-
-            <section className="recentReviews">
-                <h3>Recent Reviews</h3>
-                <hr/>
-                <p>sth</p>
-            </section>
+            
         </div>
     );
 }

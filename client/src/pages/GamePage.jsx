@@ -1,12 +1,17 @@
 import {useEffect, useState} from "react";
-import {useParams} from "react-router-dom";
+import {Link, useNavigate, useParams} from "react-router-dom";
 import "../styles/gamePage.css";
+import {useAuth} from "../context/AuthContext.jsx";
 
 
 function GamePage() {
     const {id} = useParams();
     const [game, setGame] = useState(null);
     const [reviews, setReviews] = useState([]);
+    const [error, setError] = useState("");
+    const navigate = useNavigate();
+
+    const {user} = useAuth();
 
     useEffect(()=> {
         async function load() {
@@ -17,6 +22,7 @@ function GamePage() {
                ]);
 
                if (!gameRes.ok) {
+                   setError("Game not found.");
                    return;
                }
                setGame(await gameRes.json());
@@ -26,22 +32,40 @@ function GamePage() {
                }
            }
            catch (err) {
-               console.log(err);
+               setError("Could not reach the server please try again later.");
            }
         }
         load();
     }, [id]);
 
+    if (error) return <p>{error}</p>
     if (!game) return <p>Loading...</p>;
 
     const avgRating = reviews.length ?
         (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
         : null;
 
+    const hasReviewed = reviews.some(r => r.user.id === user?.id);
+
+    let reviewAction;
+    if (!user) {
+        reviewAction = <p><Link to="/login">Log in</Link> to write a review.</p>;
+    }
+    else if (hasReviewed){
+        reviewAction =
+            <>
+                <p>You already reviewed this game.</p>
+            </>;
+    }
+    else {
+        reviewAction = <p><Link to={`/games/${id}/review`}>Write a review</Link></p>
+    }
+
     return (
         <div className="gamePage">
+
             <section className="gameHeader">
-                {/*<div className="gameCover">{game.title}</div>*/}
+
                 <div className="gameInfo">
                     <h1>{game.title}</h1>
                     <p className="gameMeta">
@@ -67,6 +91,15 @@ function GamePage() {
 
             <section className="reviews">
                 <h2>Reviews</h2>
+
+                <div className="reviewAction">
+                    {reviewAction}
+                    {hasReviewed && (
+                        <button type="button" onClick={() => navigate(`/games/${id}/review`)}>
+                            Edit your review</button>
+                    )}
+                </div>
+
                 <ul>
                     {reviews.map(r => (
                         <li key={r.id} className="reviewCard">
