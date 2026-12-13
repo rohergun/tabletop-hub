@@ -1,8 +1,10 @@
 import {Router} from "express";
-import {create, remove, getAllByGame, update, get} from "./review.controller";
+import {create, remove, getAllByGame, update, get, getByUser} from "./review.controller";
 import {requireAuth} from "../middleware/require-auth";
 
 export const reviewRouter = Router();
+
+reviewRouter.get("/games/:gameId/reviews/me",requireAuth, getByUser);
 
 reviewRouter.get("/games/:gameId/reviews", getAllByGame);
 
