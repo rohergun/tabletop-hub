@@ -48,3 +48,42 @@
     padding-right: 5rem;
 }
 
+.profileForm {
+    padding-top: 1rem;
+}
+
+.profileForm label {
+    color: black;
+    padding-bottom: 0.5rem;
+}
+
+.profileMeta button {
+    margin-top: 1rem;
+    background-color: coral;
+    border-radius: 5px;
+}
+
+.profileMeta button:hover {
+    background-color: lightcoral;
+    color: var(--color-text-muted);
+}
+
+.cancelLink {
+    margin-left: 2rem;
+    text-decoration: none;
+    color: lightcoral;
+    font-weight: bold;
+}
+
+.cancelLink:hover {
+    text-decoration: underline;
+    color: dodgerblue;
+}
+
+.dangerZone {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    font-weight: bolder;
+    font-size: 1.2rem;
+    color: darkred;
+}
