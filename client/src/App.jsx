@@ -9,7 +9,6 @@ import DashBoard from "./pages/DashBoard.jsx";
 import UserPage from "./pages/UserPage.jsx";
 import ReviewPage from "./pages/ReviewPage.jsx";
 import AddGamePage from "./pages/AddGamePage.jsx";
-import EditGamePage from "./pages/EditGamePage.jsx";
 
 function App() {
     return (
