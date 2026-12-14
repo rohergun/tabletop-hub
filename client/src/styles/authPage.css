@@ -96,6 +96,7 @@ input:focus {
     margin-top: 4px;
     color: var(--color-danger);
     font-size: 0.8rem;
+    font-weight: bolder;
 }
 
 .formAction {

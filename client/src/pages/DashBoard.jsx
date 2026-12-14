@@ -41,7 +41,7 @@ function DashBoard() {
             <h2>Curator Dashboard</h2>
             <hr/>
             <div className="addBtn">
-                <button onClick={() => navigate(`/dashboard/game`)}>Add New Game</button>
+                <button onClick={() => navigate(`/dashboard/addgame`)}>Add New Game</button>
             </div>
 
             <table className="dataTable">
@@ -78,7 +78,7 @@ function DashBoard() {
                         <td colSpan={2}>
                             <div className="actions">
                                 <button type={"button"} className="btnEdit"
-                                        onClick={() => navigate(`/dashboard/game`)}>
+                                        onClick={() => navigate(`/dashboard/${id}/edit`)}>
                                     Edit Game</button>
                                 {/*<button className="btnDelete">delete</button>*/}
                             </div>

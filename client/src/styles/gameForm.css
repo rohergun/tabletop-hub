@@ -1,0 +1,152 @@
+* {
+    box-sizing: border-box;
+}
+
+.addGamePage {
+    min-height: calc(100vh - 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 2rem 0 5rem;
+    background: var(--color-bg);
+}
+
+.addGamePage h2 {
+    margin: 0;
+    color: var(--color-heading);
+}
+
+.backToDashboard {
+    padding: 4px 8px;
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.backToDashboard:hover {
+    text-decoration: underline;
+}
+
+.addGameForm {
+    width: min(560px, calc(100% - 40px));
+    padding: 20px 36px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.addGameFormItem {
+    margin-bottom: 14px;
+}
+
+.addGamePage label,
+.addGamePage legend {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.addGamePage input,
+.addGamePage textarea,
+.addGamePage select {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.addGamePage textarea {
+    resize: none;
+}
+
+.addGamePage input:focus,
+.addGamePage textarea:focus,
+.addGamePage select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgb(140 198 63 / 0.35);
+}
+
+.addGamePage small {
+    display: block;
+    margin-top: 4px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.addGamePage .error {
+    display: block;
+    min-height: 18px;
+    margin-top: 4px;
+    color: var(--color-danger);
+    font-size: 0.8rem;
+    font-weight: bolder;
+}
+
+.addGamePage fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.addGamePage .categoryOption {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 14px 6px 0;
+    font-weight: normal;
+    color: var(--color-text);
+}
+
+.addGamePage .categoryOption input {
+    width: auto;
+    padding: 0;
+    accent-color: var(--color-primary);
+}
+
+.addGameFormActions {
+    display: flex;
+    justify-content: left;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.addGamePage button {
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.addGameSubmitBtn {
+    border: 1px solid var(--color-primary-dark);
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+}
+
+.addGameSubmitBtn:hover {
+    background: var(--color-primary-dark);
+}
+
+.addGameResetBtn {
+    border-radius: 8px;
+    background-color: indianred;
+    color: black;
+    font-weight: normal;
+}
+
+.addGameResetBtn:hover {
+    color: var(--color-danger);
+    text-decoration: underline;
+}

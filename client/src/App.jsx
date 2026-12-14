@@ -8,7 +8,8 @@ import GamePage from "./pages/GamePage.jsx";
 import DashBoard from "./pages/DashBoard.jsx";
 import UserPage from "./pages/UserPage.jsx";
 import ReviewPage from "./pages/ReviewPage.jsx";
-import DashboardGame from "./pages/DashboardGame.jsx";
+import AddGamePage from "./pages/AddGamePage.jsx";
+import EditGamePage from "./pages/EditGamePage.jsx";
 
 function App() {
     return (
@@ -22,7 +23,7 @@ function App() {
                 <Route path="dashboard" element={<DashBoard/>}/>
                 <Route path="/profile" element={<UserPage/>}/>
                 <Route path="/games/:id/review" element={<ReviewPage/>}/>
-                <Route path="/dashboard/game" element={<DashboardGame/>}/>
+                <Route path="/dashboard/addgame" element={<AddGamePage/>}/>
             </Route>
         </Routes>
     );
