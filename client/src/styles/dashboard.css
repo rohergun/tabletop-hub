@@ -62,3 +62,12 @@
     flex-direction: column;
     gap: 0.5rem;
 }
+
+.btnEdit {
+    background-color: khaki;
+    border-radius: 5px;
+}
+
+.btnEdit:hover {
+    background-color: lightyellow;
+}

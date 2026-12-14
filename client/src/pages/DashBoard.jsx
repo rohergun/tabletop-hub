@@ -1,6 +1,6 @@
 import "../styles/dashboard.css";
 import {hasRole, useAuth} from "../context/AuthContext.jsx";
-import {Navigate, useSearchParams} from "react-router-dom";
+import {Navigate, useNavigate, useSearchParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 
 function DashBoard() {
@@ -11,6 +11,7 @@ function DashBoard() {
     const [games, setGames] = useState([]);
     const [totalPages, setTotalPages] = useState(1);
     const [error, setError] = useState("");
+    const navigate = useNavigate();
 
     useEffect(()=> {
         async function loadGames() {
@@ -40,7 +41,7 @@ function DashBoard() {
             <h2>Curator Dashboard</h2>
             <hr/>
             <div className="addBtn">
-                <button>Add New Game</button>
+                <button onClick={() => navigate(`/dashboard/game`)}>Add New Game</button>
             </div>
 
             <table className="dataTable">
@@ -76,8 +77,10 @@ function DashBoard() {
                         <td>{new Date(game.createdAt).toLocaleDateString()}</td>
                         <td colSpan={2}>
                             <div className="actions">
-                                <button className="btnUpdate">update</button>
-                                <button className="btnDelete">delete</button>
+                                <button type={"button"} className="btnEdit"
+                                        onClick={() => navigate(`/dashboard/game`)}>
+                                    Edit Game</button>
+                                {/*<button className="btnDelete">delete</button>*/}
                             </div>
                         </td>
                     </tr>
