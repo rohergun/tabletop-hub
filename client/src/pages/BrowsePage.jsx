@@ -4,15 +4,17 @@ import {useEffect, useState} from "react";
 
 function BrowsePage() {
     const [searchParams, setSearchParams] = useSearchParams();
+    const categoryId = searchParams.get("category");
     const page = Number(searchParams.get("page")) || 1;
     const [games, setGames] = useState([]);
-    // const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
+    const [categories, setCategories] = useState([]);
 
     useEffect(() => {
         async function loadGames() {
+            const categoryQuery = categoryId ? `&category=${categoryId}` : "";
             try {
-                const res = await fetch(`/v1/api/games?page=${page}&limit=6`);
+                const res = await fetch(`/v1/api/games?page=${page}&limit=6${categoryQuery}`);
 
                 if (!res.ok) {
                     return;
@@ -27,21 +29,50 @@ function BrowsePage() {
             }
         }
         loadGames();
-    }, [page]);
+    }, [page, categoryId]);
+
+    useEffect(() => {
+       async function loadCategories() {
+           try {
+               const res = await fetch(`/v1/api/categories`);
+
+               if (!res.ok) {
+                   return;
+               }
+               setCategories(await res.json());
+           }
+           catch(err) {
+               console.log(err)
+           }
+       }
+       loadCategories();
+    }, []);
+
+    function goToPage(newPage) {
+        const params = {page: newPage};
+        if (categoryId) params.category = categoryId;
+        setSearchParams(params);
+    }
 
     return (
         <div className="browsePage">
             <aside className="sideBar">
                 <h2>Popular Categories</h2>
                 <nav>
-                    <ul className="categoryList">
-                        <li><Link to="/">Strategy</Link></li>
-                        <li><Link to="/">Party</Link></li>
-                        <li><Link to="/">Cooperative</Link></li>
-                        <li><Link to="/">Family</Link></li>
-                    </ul>
+                   <ul className="categoryList">
+                       <li>
+                           <Link to="/browse" className={!categoryId ? "active": ""}>All games</Link>
+                       </li>
+                       {categories.map((category) => (
+                          <li key={category.id}>
+                              <Link to={`?category=${category.id}`}
+                                    className={categoryId === String(category.id) ? "active" : ""}>
+                                  {category.title}
+                              </Link>
+                          </li>
+                       ))}
+                   </ul>
                 </nav>
-                <Link to="/" className="seeAll">See all Categories</Link>
             </aside>
 
             <section className="gameArea">
@@ -66,11 +97,11 @@ function BrowsePage() {
                 </div>
 
                 <div className="pagination">
-                    <button onClick={() => setSearchParams({page: page - 1})} disabled={page === 1}>
+                    <button onClick={() => goToPage(page - 1)} disabled={page === 1}>
                         Previous
                     </button>
                     <span>Page {page} of {totalPages}</span>
-                    <button onClick={()=> setSearchParams({page: page + 1})} disabled={page >= totalPages}>
+                    <button onClick={()=> goToPage(page + 1)} disabled={page >= totalPages}>
                         Next
                     </button>
                 </div>

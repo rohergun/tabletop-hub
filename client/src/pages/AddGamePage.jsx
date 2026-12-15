@@ -1,5 +1,5 @@
 import {useAuth, hasRole} from "../context/AuthContext.jsx";
-import {useNavigate} from "react-router-dom";
+import {Navigate, useNavigate} from "react-router-dom";
 import {useEffect, useState} from "react";
 import "../styles/gameForm.css"
 import {validateGame} from "../validation/gameValidation.js";
@@ -44,7 +44,7 @@ function AddGamePage() {
     }, []);
 
     if (loading) return <p>Loading...</p>;
-    if (!hasRole(user, "curator")) return navigate("/");
+    if (!hasRole(user, "curator")) return <Navigate to="/" replace/>
 
     function handleChange(e) {
         setForm({...form, [e.target.name]: e.target.value});

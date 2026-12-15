@@ -35,20 +35,22 @@ function validateTitle(data: unknown) {
     if (typeof data !== "string") {
         throw new ValidationError("Title must be non empty string.");
     }
-    if (data.length < 2 || data.length >= 100) {
+    const title = data.trim();
+    if (title.length < 2 || title.length >= 100) {
         throw new ValidationError("Title name must be between 2 to 100 characters.");
     }
-    return data.trim().toLowerCase();
+    return title.toLowerCase();
 }
 
 function validateDescription(data: unknown) {
     if (typeof data !== "string") {
         throw new ValidationError("Description must be string.");
     }
-    if (data.length <= 20 || data.length >= 500) {
+    const description = data.trim();
+    if (description.length <= 20 || description.length >= 500) {
         throw new ValidationError("Description must be between 20 to 500 characters.");
     }
-    return data.trim();
+    return description;
 }
 
 function validateComplexity(data: unknown) {

@@ -16,13 +16,19 @@ export async function findGameById(id: number) {
     return game;
 }
 
-export async function findAllGames(page: number, limit: number) {
-    const [games, total] = await gameRepo.findAndCount({
-        relations: {categories: true},
-        order: {id: "asc"},
-        skip: (page - 1) * limit,
-        take: limit,
-    });
+export async function findAllGames(page: number, limit: number, categoryId?: number) {
+    const query = gameRepo.createQueryBuilder("game")
+        .leftJoinAndSelect("game.categories", "category")
+        .orderBy("game.id", "ASC")
+        .skip((page - 1) * limit)
+        .take(limit)
+
+    if (categoryId !== undefined) {
+        query.innerJoin("game.categories", "filter",
+            "filter.id = :categoryId", {categoryId});
+    }
+
+    const [games, total] = await query.getManyAndCount();
 
     return {
         data: games,

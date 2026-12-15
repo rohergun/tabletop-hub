@@ -71,8 +71,8 @@ function DashBoard() {
                         <td>{game.maxPlayers}</td>
                         <td>{game.minAge}</td>
                         <td>{game.complexity}</td>
-                        <td>{game.publishedYear}</td>
                         <td>{game.publisher}</td>
+                        <td>{game.publishedYear}</td>
                         <td>{new Date(game.updatedAt).toLocaleDateString()}</td>
                         <td>{new Date(game.createdAt).toLocaleDateString()}</td>
                         <td colSpan={2}>
