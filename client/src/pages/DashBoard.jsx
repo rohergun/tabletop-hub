@@ -78,7 +78,7 @@ function DashBoard() {
                         <td colSpan={2}>
                             <div className="actions">
                                 <button type={"button"} className="btnEdit"
-                                        onClick={() => navigate(`/dashboard/${id}/edit`)}>
+                                        onClick={() => navigate(`/dashboard/${game.id}/edit`)}>
                                     Edit Game</button>
                                 {/*<button className="btnDelete">delete</button>*/}
                             </div>
