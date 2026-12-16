@@ -1,5 +1,5 @@
 BEGIN TRANSACTION;
-
+-- password = password123 for demo accounts
 INSERT OR IGNORE INTO users (username, email, firstname, lastname, passwordhash, user_role) VALUES
     ('admin',   'admin@admin.com',  'Admin',   'User',    '$2b$10$8uEtPAWfwGXfCnC9VQsiOeLzzW38/sfOcK9KF4Nhx9HpsNIu5klWa', 'admin'),
     ('curator', 'curator@demo.com', 'Cora',    'Curator', '$2b$10$8uEtPAWfwGXfCnC9VQsiOeLzzW38/sfOcK9KF4Nhx9HpsNIu5klWa', 'curator'),
