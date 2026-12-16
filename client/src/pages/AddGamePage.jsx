@@ -107,20 +107,20 @@ function AddGamePage() {
 
 
     return (
-        <div className="addGamePage">
+        <div className="gameFormPage">
             <h2>Add a new game</h2>
             <button type={"button"} className="backToDashboard"
                onClick={() => navigate("/dashboard")}>Back to Dashboard</button>
 
             {error && <p className="error">{error}</p>}
 
-            <form className="addGameForm" onSubmit={handleSubmit} onReset={handleReset} noValidate>
-                <div className="addGameFormActions">
-                    <button type="submit" className="addGameSubmitBtn">Add game</button>
-                    <button type="reset" className="addGameResetBtn">Reset</button>
+            <form className="gameForm" onSubmit={handleSubmit} onReset={handleReset} noValidate>
+                <div className="gameFormActions">
+                    <button type="submit" className="gameFormSubmitBtn">Add game</button>
+                    <button type="reset" className="gameFormDangerBtn">Reset</button>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="title">Title</label>
                     <input id="title" name="title" type="text" required value={form.title}
                            onChange={handleChange} minLength={2} maxLength={99}
@@ -129,7 +129,7 @@ function AddGamePage() {
                     <span id="titleError" className="error" aria-live="polite">{fieldError.title}</span>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="description">Description</label>
                     <textarea id="description" name="description" required value={form.description}
                               onChange={handleChange} rows={6} minLength={21} maxLength={499}
@@ -138,14 +138,14 @@ function AddGamePage() {
                     <span id="descriptionError" className="error" aria-live="polite">{fieldError.description}</span>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="minPlayers">Minimum players</label>
                     <input id="minPlayers" name="minPlayers" type="number" required value={form.minPlayers}
                            onChange={handleChange} min={1} step={1} aria-describedby="minPlayersError"/>
                     <span id="minPlayersError" className="error" aria-live="polite">{fieldError.minPlayers}</span>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="maxPlayers">Maximum players</label>
                     <input id="maxPlayers" name="maxPlayers" type="number" required value={form.maxPlayers}
                            onChange={handleChange} min={form.minPlayers || 1} step={1}
@@ -154,7 +154,7 @@ function AddGamePage() {
                     <span id="maxPlayersError" className="error" aria-live="polite">{fieldError.maxPlayers}</span>
                 </div>
                 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="complexity">Complexity</label>
                     <select id="complexity" name="complexity" required value={form.complexity}
                             onChange={handleChange} aria-describedby="complexityError">
@@ -168,7 +168,7 @@ function AddGamePage() {
                     <span id="complexityError" className="error" aria-live="polite">{fieldError.complexity}</span>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="minAge">Minimum age (optional)</label>
                     <input id="minAge" name="minAge" type="number" value={form.minAge}
                            onChange={handleChange} min={0} max={18} step={1}
@@ -177,7 +177,7 @@ function AddGamePage() {
                     <span id="minAgeError" className="error" aria-live="polite">{fieldError.minAge}</span>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="publishedYear">Published year</label>
                     <input id="publishedYear" name="publishedYear" type="number" required
                            value={form.publishedYear} onChange={handleChange}
@@ -187,7 +187,7 @@ function AddGamePage() {
                     <span id="publishedYearError" className="error" aria-live="polite">{fieldError.publishedYear}</span>
                 </div>
 
-                <div className="addGameFormItem">
+                <div className="gameFormItem">
                     <label htmlFor="publisher">Publisher (optional)</label>
                     <input id="publisher" name="publisher" type="text" value={form.publisher}
                            onChange={handleChange} aria-describedby="publisherError"
@@ -195,7 +195,7 @@ function AddGamePage() {
                     <span id="publisherError" className="error" aria-live="polite">{fieldError.publisher}</span>
                 </div>
 
-                <fieldset className="addGameFormItem" aria-describedby="categoryIdsError">
+                <fieldset className="gameFormItem" aria-describedby="categoryIdsError">
                     <legend>Categories (choose at least one)</legend>
                     {categories.length === 0 && <p>No categories available.</p>}
                     {categories.map((category) => (
