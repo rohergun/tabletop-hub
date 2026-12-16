@@ -9,7 +9,7 @@ const gameRepo = AppDataSource.getRepository(Game);
 const categoryRepo = AppDataSource.getRepository(Category);
 
 export async function findGameById(id: number) {
-    const game = await gameRepo.findOneBy({id});
+    const game = await gameRepo.findOne({where: {id}, relations: {categories: true}});
     if (!game) {
         throw new NotFoundError(`Game with ${id} not found.`);
     }
