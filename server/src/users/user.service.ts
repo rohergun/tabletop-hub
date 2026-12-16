@@ -2,6 +2,7 @@ import {AppDataSource} from "../db/data-source";
 import {User} from "./user.entity";
 import {validateUpdateInput} from "./user.validator";
 import {ConflictError, NotFoundError} from "../utils/errors";
+import {hashPassword} from "../auth/password.service";
 
 
 const userRepo = AppDataSource.getRepository(User);
@@ -24,13 +25,18 @@ export async function findUserByUsername(userName: string) {
 
 
 export async function updateUserProfile(id: number, body : unknown)  {
-    const input = validateUpdateInput(body);
+    const {password, ...input} = validateUpdateInput(body);
     const user = await findUserById(id);
 
     if (input.email && input.email !== user.email && await isEmailTaken(input.email)) {
         throw new ConflictError("Email is already in use.");
     }
     userRepo.merge(user, input);
+
+    if (password) {
+        user.passwordHash = await hashPassword(password);
+    }
+
     return userRepo.save(user);
 }
 

@@ -28,5 +28,12 @@ export function validateUserUpdate(form, user) {
         changes.lastName = lastName;
     }
 
+    if (form.password) {
+        if (form.password.length < 8 || form.password.length > 40) {
+            errors.password = "Password must be between 8 to 40 characters";
+        }
+        changes.password = form.password;
+    }
+
     return {errors, changes};
 }

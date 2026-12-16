@@ -7,7 +7,7 @@ import {validateUserUpdate} from "../validation/userValidation.js";
 
 function UserPage() {
     const {user, setUser, loading} = useAuth();
-    const [form, setForm] = useState({email:"", firstName:"", lastName:""});
+    const [form, setForm] = useState({email:"", firstName:"", lastName:"", password:""});
     const [error, setError] = useState("");
     const [fieldErrors, setFieldErrors] = useState({});
     const [isEditing, setIsEditing] = useState(false);
@@ -15,7 +15,7 @@ function UserPage() {
 
     useEffect(() => {
        if (user) {
-           setForm({email: user.email, firstName: user.firstName, lastName: user.lastName});
+           setForm({email: user.email, firstName: user.firstName, lastName: user.lastName, password:""});
        }
     }, [user]);
 
@@ -119,6 +119,14 @@ function UserPage() {
                             <input id="lastName" name="lastName" type="text" value={form.lastName}
                                    onChange={handleChange} aria-describedby="editLastNameError"/>
                             <span id="editLastNameError" className="error" aria-live="polite">{fieldErrors.lastName}</span>
+                        </div>
+
+                        <div className="profileFormItem">
+                            <label htmlFor="password">New password</label>
+                            <input id="password" name="password" type="password" autoComplete="new-password"
+                                   value={form.password} onChange={handleChange} aria-describedby="editPasswordError"/>
+                            <small>Leave empty to keep your current password. 8–40 characters.</small>
+                            <span id="editPasswordError" className="error" aria-live="polite">{fieldErrors.password}</span>
                         </div>
 
                         <button className="btnUpdate" type="submit">Save</button>

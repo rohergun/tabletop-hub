@@ -27,12 +27,13 @@ export function validateLoginInput(data: unknown): LoginInput {
 }
 
 export function validateUpdateInput(data: unknown): UpdateUserInput {
-    const {email, firstName, lastName} = (data ?? {}) as Record<string, unknown>;
+    const {email, firstName, lastName, password} = (data ?? {}) as Record<string, unknown>;
     const result : UpdateUserInput = {};
 
     if (email !== undefined) result.email = validateEmail(email);
     if (firstName !== undefined) result.firstName = validateFirstName(firstName);
     if (lastName !== undefined) result.lastName = validateLastName(lastName);
+    if (password !== undefined) result.password = validatePassword(password);
 
     if (Object.keys(result).length === 0) {
         throw new ValidationError("Nothing to update.");
