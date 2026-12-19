@@ -5,9 +5,9 @@
    * [Installing dependencies](#1-install-dependencies)
    * [Creating Database with sample data](#2-create-the-database-with-sample-data)
 3. [Starting The App](#3-start-the-app)
+4. [Demo accounts](#demo-accounts)
+5. [Database](#database)
 
-
-Web application for browsing board games and reviewing them. Anyone can browse games and read reviews, logged-in users can write their own reviews, curators manage the game catalogue, and admins manage user roles.
 
 - **Backend:** Node.js, Express, TypeORM, SQLite
 - **Frontend:** React (Vite)
@@ -34,13 +34,29 @@ npm install
 ```bash
 cd server
 
-npm run seed # Uploads demo accounts and demo data / resets everything to initial setup.
+npm run seed # Creates the database (if missing) and uploads demo accounts and demo data.
 
-npm run init-admin # Assigns the admin role to admin account. 
+npm run init-admin # Optional: assigns the admin role to admin account again.
 ```
+
+To reset everything to the initial setup, delete `server/database.db` and run `npm run seed` again.
 
 
 ### 3. Start the app
+
+Use two terminals:
+
+```bash
+# terminal 1
+cd server
+npm run dev
+```
+
+```bash
+# terminal 2
+cd client
+npm run dev
+```
 
 Then open the address Vite prints, usually http://localhost:5173.
 
@@ -53,5 +69,11 @@ All demo accounts use the password `password123`.
 | Role    | Email            | What they can do                                |
 |---------|------------------|-------------------------------------------------|
 | Admin   | admin@admin.com  | Everything a curator can, plus change user roles |
-| Curator | curator@demo.com | Add, edit and delete games                      |
+| Curator | curator@demo.com | Add, edit and delete games and categories       |
 | User    | user@demo.com    | Write, edit and delete their own reviews        |
+
+## Database
+
+- The app uses SQLite, so no separate database server is needed. Everything is stored in `server/database.db`.
+- The database location is set in `server/src/db/data-source.ts`.
+- Tables are created automatically from the entity files when the server or the seed script starts. `server/src/db/schema.sql` shows the same structure for reference.
