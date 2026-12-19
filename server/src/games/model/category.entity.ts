@@ -13,5 +13,3 @@ export class Category {
     games: Game[];
 }
 
-export type CreateCategoryInput = Pick<Category, "title">;
-export type UpdateCategoryInput = Partial<CreateCategoryInput>;
