@@ -1,8 +1,9 @@
 import {AppDataSource} from "../db/data-source";
-import {User} from "./user.entity";
+import {toUserResponse, User} from "./user.entity";
 import {validateUpdateInput} from "./user.validator";
-import {ConflictError, NotFoundError} from "../utils/errors";
+import {ConflictError, NotFoundError, ValidationError} from "../utils/errors";
 import {hashPassword} from "../auth/password.service";
+import {HttpError} from "../utils/http-error";
 
 
 const userRepo = AppDataSource.getRepository(User);
@@ -23,6 +24,40 @@ export async function findUserByUsername(userName: string) {
     return user;
 }
 
+export async function findAllUsers(page: number, limit: number) {
+    const [users, total] = await userRepo.findAndCount({
+        order: {id: "ASC"},
+        skip: (page - 1) * limit,
+        take: limit
+    });
+
+    return {
+        data: users.map(toUserResponse),
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit)
+    };
+}
+
+export async function updateUserRole(actorId: number, targetId: number, role: unknown ) {
+    if (!Number.isInteger(targetId) || targetId < 1) {
+        throw new ValidationError("Invalid user id.");
+    }
+    if (role !== "user" && role !== "curator") {
+        throw new ValidationError("Role must be 'user' or 'curator'.");
+    }
+    if (actorId === targetId) {
+        throw new HttpError(403,"You cannot change your own role.");
+    }
+
+    const user = await findUserById(targetId);
+    if (user.role === "admin") {
+        throw new HttpError(403, "Admin cannot demoted");
+    }
+    user.role = role;
+    return toUserResponse(await userRepo.save(user));
+}
 
 export async function updateUserProfile(id: number, body : unknown)  {
     const {password, ...input} = validateUpdateInput(body);

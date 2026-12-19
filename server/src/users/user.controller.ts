@@ -1,7 +1,15 @@
 import type {Request, Response} from "express";
-import {deleteUser, findUserById, findUserByUsername, updateUserProfile} from "./user.service";
+import {
+    deleteUser,
+    findAllUsers,
+    findUserById,
+    findUserByUsername,
+    updateUserProfile,
+    updateUserRole
+} from "./user.service";
 import {toUserResponse} from "./user.entity";
 import {destroySession} from "../auth/auth.controller";
+import {validatePagination} from "../games/validator/pagination.validator";
 
 
 export async function getUserProfile(req: Request, res: Response) {
@@ -12,6 +20,19 @@ export async function getUserProfile(req: Request, res: Response) {
 export async function update(req: Request, res: Response) {
     const user = await updateUserProfile(req.session.userId!, req.body);
     return res.json(toUserResponse(user));
+}
+
+export async function getAll(req: Request, res: Response) {
+    const {page, limit} = validatePagination(req.query);
+    const users = await findAllUsers(page, limit);
+
+    return res.json(users);
+}
+
+export async function changeRole(req: Request<{id: string}>, res: Response) {
+    const user = await updateUserRole(req.session.userId!,
+        Number(req.params.id), req.body?.role);
+    return res.json(user);
 }
 
 export async function get(req: Request<{ userName: string }>, res: Response) {

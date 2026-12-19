@@ -1,7 +1,22 @@
 
 .dashboardPage {
-    /*background-color: #e8e7e7;*/
     font-size: 0.7rem;
+}
+
+.dashboardTabs {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 0.5rem;
+    gap: 1rem;
+}
+
+.dashboardTabs button {
+    background-color: lightgreen;
+    border-radius: 3px;
+}
+
+.dashboardTabs button:hover {
+    background-color: #c5dbb3;
 }
 
 .dashboardPage h2 {
@@ -60,7 +75,13 @@
 .dataTable .actions {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.5rem;
+}
+
+.dataTable .actionCell {
+    width: 1%;
+    white-space: nowrap;
 }
 
 .btnEdit {

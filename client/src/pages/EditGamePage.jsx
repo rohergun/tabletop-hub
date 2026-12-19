@@ -123,7 +123,7 @@ function EditGamePage() {
     }
 
     async function handleDelete() {
-        if (!window.confirm("Delete your account? This cannot be undone.")) {
+        if (!window.confirm("Delete this game? This cannot be undone.")) {
             return;
         }
         setError("");
