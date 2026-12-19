@@ -1,37 +1,34 @@
 pragma foreign_keys = on;
 
 create table users (
-    id integer primary key,
+    id integer primary key autoincrement,
     username text not null unique,
     email text not null unique,
     firstname text not null,
     lastname text not null,
     passwordhash text not null,
-    user_role text not null default 'user'
+    user_role varchar not null default 'user'
         check (user_role in ('user', 'curator', 'admin')),
-    created_at text not null default current_timestamp
+    created_at datetime not null default (datetime('now'))
 );
 
 create table categories (
-    id integer primary key,
-    title text not null unique,
-    category_description text
+    id integer primary key autoincrement,
+    title text not null unique
 );
 
-create table games ( 
-    id integer primary key,
-    title text not null,
+create table games (
+    id integer primary key autoincrement,
+    title text not null unique,
     game_description text not null,
     published_year integer not null,
     min_players integer not null check (min_players >= 1),
     max_players integer not null check (max_players >= min_players),
     min_age integer,
-    complexity integer check (complexity between 1 and 5),
---     cover_url text,
+    complexity integer not null check (complexity between 1 and 5),
     publisher text,
-    created_at text not null default current_timestamp,
-    updated_at text not null default current_timestamp,
-    deleted_at text
+    created_at datetime not null default (datetime('now')),
+    updated_at datetime not null default (datetime('now'))
 );
 
 create table game_categories (
@@ -41,33 +38,22 @@ create table game_categories (
 );
 
 create table reviews (
-    id integer primary key,
+    id integer primary key autoincrement,
     user_id integer not null references users(id) on delete cascade,
     game_id integer not null references games(id) on delete cascade,
     rating integer not null check (rating between 1 and 10),
+    is_recommended boolean not null default 1,
     content text,
-    created_at text not null default current_timestamp,
-    updated_at text not null default current_timestamp,
+    created_at datetime not null default (datetime('now')),
+    updated_at datetime not null default (datetime('now')),
     unique (user_id, game_id)
 );
 
--- not implemented (later)
-create table game_lists ( 
-    id integer primary key, 
-    user_id integer not null references users(id) on delete cascade,
-    list_name text not null,
-    list_description text,
-    is_public integer not null default 1 check (is_public in (0, 1)),
-    created_at text not null default current_timestamp,
-    updated_at text not null default current_timestamp,
-    unique (user_id, list_name)
-);
--- not implemented (later)
-create table game_list_items ( 
-    list_id integer not null references game_lists(id) on delete cascade,
-    game_id integer not null references games(id) on delete cascade,
-    added_at text not null default current_timestamp,
-    primary key (list_id, game_id)
+create table sessions (
+    id text primary key,
+    json text not null,
+    "expiredAt" integer not null,
+    "destroyedAt" datetime
 );
 
-
+create index idx_sessions_expired_at on sessions ("expiredAt");
