@@ -9,14 +9,21 @@ function BrowsePage() {
     const [games, setGames] = useState([]);
     const [totalPages, setTotalPages] = useState(1);
     const [categories, setCategories] = useState([]);
+    const [error, setError] = useState("");
+    const [categoryError, setCategoryError] = useState("");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         async function loadGames() {
             const categoryQuery = categoryId ? `&category=${categoryId}` : "";
+            setLoading(true);
+            setError("");
             try {
                 const res = await fetch(`/v1/api/games?page=${page}&limit=6${categoryQuery}`);
 
                 if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    setError(data.message || "Could not load games.");
                     return;
                 }
 
@@ -24,8 +31,11 @@ function BrowsePage() {
                 setGames(body.data);
                 setTotalPages(body.totalPages);
             }
-            catch (err) {
-                console.log(err);
+            catch {
+               setError("Could not reach the server please try again later.");
+            }
+            finally {
+                setLoading(false);
             }
         }
         loadGames();
@@ -37,12 +47,14 @@ function BrowsePage() {
                const res = await fetch(`/v1/api/categories`);
 
                if (!res.ok) {
+                   const data = await res.json().catch(() => ({}));
+                   setCategoryError(data.message || "Could not load the categories.");
                    return;
                }
                setCategories(await res.json());
            }
-           catch(err) {
-               console.log(err)
+           catch {
+               setCategoryError("Could not reach the server please try again later.");
            }
        }
        loadCategories();
@@ -58,6 +70,7 @@ function BrowsePage() {
         <div className="browsePage">
             <aside className="sideBar">
                 <h2>Popular Categories</h2>
+                {categoryError && <p className="error">{categoryError}</p>}
                 <nav>
                    <ul className="categoryList">
                        <li>
@@ -77,6 +90,10 @@ function BrowsePage() {
 
             <section className="gameArea">
                 <h2>Browse Boardgames</h2>
+                {loading && <p>Loading...</p>}
+                {error && <p className="error">{error}</p>}
+                {!loading && !error && games.length === 0 && <p>No games found.</p>}
+
                 <div className="gameGrid">
                     {games.map(game => (
                         <Link key={game.id} to={`/games/${game.id}`} className="gameCard">
