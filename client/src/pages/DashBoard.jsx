@@ -60,6 +60,7 @@ function DashBoard() {
                 <>
                     <div className="addBtn">
                         <button onClick={() => navigate(`/dashboard/addgame`)}>Add New Game</button>
+                        <button onClick={() => navigate(`/dashboard/categories`)}>Manage Categories</button>
                     </div>
 
                     <table className="dataTable">

@@ -6,12 +6,12 @@ INSERT OR IGNORE INTO users (username, email, firstname, lastname, passwordhash,
     ('player',  'user@demo.com',    'Pat',     'Player',  '$2b$10$8uEtPAWfwGXfCnC9VQsiOeLzzW38/sfOcK9KF4Nhx9HpsNIu5klWa', 'user');
 
 INSERT OR IGNORE INTO categories (title) VALUES
-    ('Strategy'),
-    ('Family'),
-    ('Party'),
-    ('Cooperative'),
-    ('Economic'),
-    ('Card Game');
+    ('strategy'),
+    ('family'),
+    ('party'),
+    ('cooperative'),
+    ('economic'),
+    ('card game');
 
 INSERT OR IGNORE INTO games (title, game_description, published_year, min_players, max_players, min_age, complexity, publisher) VALUES
     ('Catan',        'Trade, build and settle an island by collecting resources.',           1995, 3, 4, 10, 2, 'KOSMOS'),
@@ -26,21 +26,21 @@ INSERT OR IGNORE INTO games (title, game_description, published_year, min_player
 INSERT OR IGNORE INTO game_categories (game_id, category_id)
 SELECT g.id, c.id
 FROM (
-    SELECT 'Catan' AS game, 'Strategy' AS category UNION ALL
-    SELECT 'Catan',             'Family'      UNION ALL
-    SELECT 'Catan',             'Economic'    UNION ALL
-    SELECT 'Ticket to Ride',    'Family'      UNION ALL
-    SELECT 'Pandemic',          'Cooperative' UNION ALL
-    SELECT 'Pandemic',          'Strategy'    UNION ALL
-    SELECT 'Codenames',         'Party'       UNION ALL
-    SELECT 'Codenames',         'Card Game'   UNION ALL
-    SELECT 'Terraforming Mars', 'Strategy'    UNION ALL
-    SELECT 'Terraforming Mars', 'Economic'    UNION ALL
-    SELECT '7 Wonders',         'Card Game'   UNION ALL
-    SELECT '7 Wonders',         'Strategy'    UNION ALL
-    SELECT 'Azul',              'Family'      UNION ALL
-    SELECT 'Brass: Birmingham', 'Economic'    UNION ALL
-    SELECT 'Brass: Birmingham', 'Strategy'
+    SELECT 'Catan' AS game, 'strategy' AS category UNION ALL
+    SELECT 'Catan',             'family'      UNION ALL
+    SELECT 'Catan',             'economic'    UNION ALL
+    SELECT 'Ticket to Ride',    'family'      UNION ALL
+    SELECT 'Pandemic',          'cooperative' UNION ALL
+    SELECT 'Pandemic',          'strategy'    UNION ALL
+    SELECT 'Codenames',         'party'       UNION ALL
+    SELECT 'Codenames',         'card game'   UNION ALL
+    SELECT 'Terraforming Mars', 'strategy'    UNION ALL
+    SELECT 'Terraforming Mars', 'economic'    UNION ALL
+    SELECT '7 Wonders',         'card game'   UNION ALL
+    SELECT '7 Wonders',         'strategy'    UNION ALL
+    SELECT 'Azul',              'family'      UNION ALL
+    SELECT 'Brass: Birmingham', 'economic'    UNION ALL
+    SELECT 'Brass: Birmingham', 'strategy'
 ) AS link
 JOIN games g      ON g.title = link.game
 JOIN categories c ON c.title = link.category;

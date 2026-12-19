@@ -10,6 +10,8 @@ import UserPage from "./pages/UserPage.jsx";
 import ReviewPage from "./pages/ReviewPage.jsx";
 import AddGamePage from "./pages/AddGamePage.jsx";
 import EditGamePage from "./pages/EditGamePage.jsx";
+import CategoryPage from "./pages/CategoryPage.jsx";
+import CategoryForm from "./pages/CategoryForm.jsx";
 
 function App() {
     return (
@@ -25,6 +27,9 @@ function App() {
                 <Route path="/games/:id/review" element={<ReviewPage/>}/>
                 <Route path="/dashboard/addgame" element={<AddGamePage/>}/>
                 <Route path="/dashboard/:id/edit" element={<EditGamePage/>}/>
+                <Route path="/dashboard/categories" element={<CategoryPage/>}/>
+                <Route path="/dashboard/categories/add" element={<CategoryForm/>}/>
+                <Route path="/dashboard/categories/:id/edit" element={<CategoryForm/>}/>
             </Route>
         </Routes>
     );

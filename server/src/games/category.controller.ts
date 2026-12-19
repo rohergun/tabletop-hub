@@ -6,9 +6,9 @@ import {
     findCategoryById,
     updateCategory
 } from "./service/category.service";
+import {HttpError} from "../utils/http-error";
 
 export async function create(req:Request, res:Response) {
-
     const category = await createCategory(req.body);
     res.status(201).json(category);
 }
@@ -23,7 +23,11 @@ export async function getAll(_req: Request, res:Response) {
 }
 
 export async function get(req: Request, res: Response) {
-    const category = await findCategoryById(Number(req.params.id));
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1) {
+        throw new HttpError(400, "Category id must be a whole positive number.");
+    }
+    const category = await findCategoryById(id);
 
     res.json({
         id: category.id,

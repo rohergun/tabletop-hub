@@ -67,7 +67,7 @@ function UserPage() {
         }
     }
 
-    async function handleDelete(e) {
+    async function handleDelete() {
         if (!window.confirm("Delete your account? This cannot be undone.")) {
             return;
         }
